@@ -1,0 +1,97 @@
+% =============================================================================
+% 动态FJSP重调度问题 - 核心数学公式
+% 可直接插入IEEE Transactions论文
+% =============================================================================
+
+% 1. 目标函数
+\begin{equation}
+\min_{\mathbf{x}, \mathbf{s}} \quad C_{\max} = \max_{J_i \in \mathcal{J}} \max_{O_{i,j} \in \mathcal{O}_i} C_{i,j}
+\end{equation}
+
+% 2. 工序顺序约束
+\begin{equation}
+s_{i,j+1} \geq C_{i,j}, \quad \forall J_i \in \mathcal{J}, \; j = 1, \ldots, n_i-1
+\end{equation}
+
+% 3. 机器容量约束
+\begin{equation}
+\begin{aligned}
+&\text{If } x_{i,j,k} = x_{i',j',k} = 1 \text{ and } (i,j) \neq (i',j'), \\
+&\quad \text{then } s_{i,j} \geq C_{i',j'} \text{ or } s_{i',j'} \geq C_{i,j}
+\end{aligned}
+\end{equation}
+
+% 4. 机器兼容性约束
+\begin{equation}
+x_{i,j,k} = 0, \quad \forall M_k \notin \mathcal{M}_{i,j}
+\end{equation}
+
+% 5. 单机器选择约束
+\begin{equation}
+\sum_{M_k \in \mathcal{M}_{i,j}} x_{i,j,k} = 1, \quad \forall O_{i,j} \in \mathcal{O}_i
+\end{equation}
+
+% 6. 稳定性约束
+\begin{equation}
+\forall M_k \in \mathcal{M}: \; \text{ord}_{\mathcal{S}^{old}}(O_i, O_j) = \text{ord}_{\mathcal{S}^{new}}(O_i, O_j), \quad \forall O_i, O_j \in \mathcal{O}^{old}_k
+\end{equation}
+
+% 7. Makespan界限约束
+\begin{equation}
+C_{\max}^{new} \leq C_{\max}^{old} + \sum_{J_i \in \mathcal{J}^{new}} P_i^{\min}
+\end{equation}
+
+% 8. 子模函数定义
+\begin{equation}
+f(\mathcal{A} \cup \{v\}) - f(\mathcal{A}) \geq f(\mathcal{B} \cup \{v\}) - f(\mathcal{B})
+\end{equation}
+
+% 9. 设施选址函数
+\begin{equation}
+f(\mathcal{S}) = \sum_{j \in \mathcal{V}} \max_{i \in \mathcal{S}} K_{ij}
+\end{equation}
+
+% 10. 组合目标函数
+\begin{equation}
+f(\mathcal{S}) = \lambda_u \sum_{i \in \mathcal{S}} u(x_i) + \lambda_d \sum_{j \in \mathcal{V}} \max_{i \in \mathcal{S}} K_{ij}
+\end{equation}
+
+% 11. 近似比保证
+\begin{equation}
+f(\mathcal{S}_g) \geq \left(1 - \frac{1}{e}\right) f(\mathcal{S}^*) \approx 0.632 \cdot f(\mathcal{S}^*)
+\end{equation}
+
+% 12. FJSP特征相似度
+\begin{equation}
+K_{ij} = \exp\left(-\frac{\|f_\theta(s_i) - f_\theta(s_j)\|_2^2}{2\sigma^2}\right)
+\end{equation}
+
+% 13. 边感知注意力
+\begin{equation}
+\alpha_{ij} = \frac{\exp\left(\text{LeakyReLU}\left(\mathbf{a}^T [\mathbf{W}\mathbf{h}_i \|\| \mathbf{W}\mathbf{h}_j \|\| \mathbf{W}_e \mathbf{e}_{ij}]\right)\right)}{\sum_{k \in \mathcal{N}(i)} \exp\left(\text{LeakyReLU}\left(\mathbf{a}^T [\mathbf{W}\mathbf{h}_i \|\| \mathbf{W}\mathbf{h}_k \|\| \mathbf{W}_e \mathbf{e}_{ik}]\right)\right)}
+\end{equation}
+
+% 14. Shapley值
+\begin{equation}
+\phi_i(v) = \sum_{\mathcal{S} \subseteq \mathcal{N} \setminus \{i\}} \frac{|\mathcal{S}|!(|\mathcal{N}|-|\mathcal{S}|-1)!}{|\mathcal{N}|!} [v(\mathcal{S} \cup \{i\}) - v(\mathcal{S})]
+\end{equation}
+
+% 15. 指针网络注意力
+\begin{equation}
+u_i = \mathbf{v}^T \tanh(\mathbf{W}_q \mathbf{q} + \mathbf{W}_k \mathbf{h}_i)
+\end{equation}
+
+% 16. 奖励函数
+\begin{equation}
+R = R_{\text{makespan}} + R_{\text{shift}} + R_{\text{bound}}
+\end{equation}
+
+% 17. Makespan奖励
+\begin{equation}
+R_{\text{makespan}} = -(C_{\max}^{\text{new}} - C_{\max}^{\text{old}})
+\end{equation}
+
+% 18. 稳定性惩罚
+\begin{equation}
+R_{\text{shift}} = -\alpha \sum_{i} \text{shift}_i
+\end{equation}

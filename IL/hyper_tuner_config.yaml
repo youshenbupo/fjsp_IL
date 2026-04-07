@@ -1,0 +1,155 @@
+# 超参数调优配置文件
+
+# 搜索空间定义
+search_space:
+  # GNN结构参数
+  gnn:
+    hidden_dim:
+      type: categorical
+      choices: [32, 64, 128]
+      description: "GNN隐藏层维度"
+    
+    num_heads:
+      type: categorical
+      choices: [2, 4, 8]
+      description: "注意力头数"
+    
+    num_layers:
+      type: int
+      low: 2
+      high: 5
+      description: "GNN层数"
+    
+    dropout:
+      type: float
+      low: 0.0
+      high: 0.3
+      step: 0.05
+      description: "Dropout比率"
+  
+  # 子模优化参数
+  submodular:
+    lambda_uncertainty:
+      type: float
+      low: 0.1
+      high: 0.9
+      step: 0.1
+      description: "不确定性权重"
+    
+    lambda_diversity:
+      type: float
+      low: 0.1
+      high: 0.9
+      step: 0.1
+      description: "多样性权重"
+      constraint: "lambda_u + lambda_d ≈ 1"
+  
+  # PPO参数
+  ppo:
+    clip_ratio:
+      type: float
+      low: 0.1
+      high: 0.3
+      step: 0.05
+      description: "PPO裁剪比率"
+    
+    gamma:
+      type: float
+      low: 0.95
+      high: 0.999
+      step: 0.01
+      description: "折扣因子"
+    
+    gae_lambda:
+      type: float
+      low: 0.9
+      high: 0.99
+      step: 0.01
+      description: "GAE参数"
+    
+    shapley_scale:
+      type: float
+      low: 0.5
+      high: 2.0
+      step: 0.1
+      description: "Shapley奖励缩放系数"
+  
+  # 训练参数
+  training:
+    learning_rate:
+      type: float
+      low: 1e-5
+      high: 1e-3
+      log: true
+      description: "学习率 (对数尺度)"
+    
+    batch_size:
+      type: categorical
+      choices: [64, 128, 256, 512]
+      description: "Batch size"
+
+# 多保真度配置
+multi_fidelity:
+  enabled: true
+  levels:
+    - name: low
+      n_problems: 5
+      n_epochs: 10
+      description: "快速筛选，低成本评估"
+      promotion_threshold: 0.7  # 前70%晋升
+    
+    - name: medium
+      n_problems: 10
+      n_epochs: 30
+      description: "中等评估，平衡成本与精度"
+      promotion_threshold: 0.6  # 前60%晋升
+    
+    - name: high
+      n_problems: 20
+      n_epochs: 50
+      description: "精细调优，高精度评估"
+      promotion_threshold: 1.0  # 不晋升，最终结果
+
+# Optuna配置
+optuna:
+  sampler: TPE  # TPE, CMA-ES, Random
+  pruner: Median  # Median, Hyperband, Patient
+  direction: maximize  # maximize 或 minimize
+  
+  sampler_params:
+    TPE:
+      n_startup_trials: 10
+      n_ei_candidates: 24
+      multivariate: true
+    
+    CMA-ES:
+      n_startup_trials: 10
+    
+    Random: {}
+  
+  pruner_params:
+    Median:
+      n_startup_trials: 5
+      n_warmup_steps: 10
+      interval_steps: 1
+    
+    Hyperband:
+      min_resource: 1
+      max_resource: 100
+      reduction_factor: 3
+    
+    Patient:
+      patience: 5
+
+# 分布式配置
+distributed:
+  enabled: false
+  storage: "sqlite:///optuna.db"
+  n_workers: 4
+
+# 输出配置
+output:
+  save_results: true
+  generate_visualization: true
+  output_dir: "hyper_tuning_results"
+  log_level: INFO

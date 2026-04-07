@@ -1,0 +1,248 @@
+{
+  "_comment": "FJSP模仿学习配置文件 - 包含所有可调整参数",
+  
+  "paths": {
+    "_comment": "路径配置",
+    "root_dir": "D:/yolo/fjsp_jyh",
+    "data_dir": "D:/yolo/fjsp_jyh/FJSP",
+    "ga_dir": "D:/yolo/fjsp_jyh/GA",
+    "output_dir": "D:/yolo/fjsp_jyh/IL",
+    "model_dir": "D:/yolo/fjsp_jyh/IL/models",
+    "model_save_dir": "D:/yolo/fjsp_jyh/IL/models",
+    "result_dir": "D:/yolo/fjsp_jyh/IL/results",
+    "test_results_dir": "D:/yolo/fjsp_jyh/IL/results",
+    "train_data_dir": "D:/yolo/fjsp_jyh/IL/data"
+  },
+
+  "data": {
+    "_comment": "数据集配置",
+    "train_sources": {
+      "_comment": "训练数据来源（名称: 子目录）",
+      "Barnes": "Barnes",
+      "Dauzere": "Dauzere",
+      "Hurink_sdata": "Hurink/sdata",
+      "Hurink_edata": "Hurink/edata",
+      "Hurink_rdata": "Hurink/rdata",
+      "Hurink_vdata": "Hurink/vdata"
+    },
+    "test_data_dir": "D:/yolo/fjsp_jyh/FJSP/Brandimarte",
+    "test_datasets": [
+      "mk01.fjs", "mk02.fjs", "mk03.fjs", "mk04.fjs", "mk05.fjs",
+      "mk06.fjs", "mk07.fjs", "mk08.fjs", "mk09.fjs", "mk10.fjs"
+    ],
+    "_comment_test": "测试数据集（禁止用于训练）",
+    "forbidden_for_training": ["Brandimarte", "mk"]
+  },
+
+  "sota_targets": {
+    "_comment": "SOTA目标值（Brandimarte数据集）",
+    "mk01": 40,
+    "mk02": 26,
+    "mk03": 204,
+    "mk04": 60,
+    "mk05": 173,
+    "mk06": 58,
+    "mk07": 144,
+    "mk08": 523,
+    "mk09": 307,
+    "mk10": 198
+  },
+
+  "network": {
+    "_comment": "神经网络架构参数",
+    "feature_dim": 16,
+    "_comment_feature_dim": "手工特征维度（固定）",
+
+    "state_dim": 64,
+    "_comment_state_dim": "状态特征维度（与expert_data.pkl中的特征维度一致）",
+
+    "hidden_dim": 256,
+    "_comment_hidden_dim": "隐藏层维度（与network.py默认值一致）",
+    
+    "gnn_hidden_dim": 64,
+    "_comment_gnn_hidden": "GNN隐藏层维度（建议: 32-128）",
+    
+    "gnn_output_dim": 64,
+    "_comment_gnn_output": "GNN输出维度（建议: 32-128）",
+    
+    "gnn_layers": 3,
+    "_comment_gnn_layers": "GNN层数（建议: 2-5，层数越多感受野越大）",
+    
+    "pointer_hidden_dim": 128,
+    "_comment_pointer_hidden": "Pointer Network隐藏维度（建议: 64-256）",
+    
+    "max_jobs": 50,
+    "_comment_max_jobs": "最大作业数（决定模型容量，根据数据集调整）",
+    
+    "max_machines": 30,
+    "_comment_max_machines": "最大机器数（决定模型容量，根据数据集调整）"
+  },
+
+  "training": {
+    "_comment": "训练参数",
+    "seed": 42,
+    "_comment_seed": "随机种子",
+
+    "batch_size": 256,
+    "_comment_batch": "批次大小（建议: 128-512，根据显存调整）",
+    
+    "learning_rate": 0.0001,
+    "_comment_lr": "学习率（建议: 1e-5 to 1e-3）",
+    
+    "num_epochs": 50,
+    "_comment_epochs": "训练轮数（建议: 30-100）",
+    
+    "weight_decay": 0.0001,
+    "_comment_wd": "权重衰减（L2正则化，建议: 1e-5 to 1e-3）",
+    
+    "early_stopping_patience": 10,
+    "_comment_patience": "早停耐心值（验证集不改善的轮数）",
+    
+    "train_val_split": 0.8,
+    "_comment_split": "训练/验证集划分比例"
+  },
+
+  "dagger": {
+    "_comment": "DAgger算法参数（改进4的一部分）",
+    "iterations": 3,
+    "_comment_dagger_iter": "DAgger迭代次数（建议: 3-5，越多状态覆盖越广）",
+    
+    "beta_initial": 0.7,
+    "_comment_beta_init": "初始混合系数（0-1，越大越依赖专家）",
+    
+    "beta_decay": 0.8,
+    "_comment_beta_decay": "beta衰减率（每轮乘以该值，建议: 0.7-0.9）",
+    
+    "samples_per_iter": 1000,
+    "_comment_samples": "每轮收集的样本数",
+    
+    "epochs_per_iter": 20,
+    "_comment_epochs_iter": "每轮训练的epoch数"
+  },
+
+  "ppo": {
+    "_comment": "PPO算法参数（改进4的一部分）",
+    "iterations": 10,
+    "_comment_ppo_iter": "PPO迭代次数（建议: 5-20）",
+    
+    "lr": 0.0003,
+    "_comment_ppo_lr": "PPO学习率（建议: 1e-4 to 3e-4）",
+    
+    "gamma": 0.99,
+    "_comment_gamma": "折扣因子（建议: 0.95-0.99）",
+    
+    "lambda": 0.95,
+    "_comment_lambda": "GAE lambda（建议: 0.9-0.99）",
+    
+    "clip": 0.2,
+    "_comment_clip": "PPO裁剪参数（建议: 0.1-0.3）",
+    
+    "value_coef": 0.5,
+    "_comment_value": "价值函数系数",
+    
+    "entropy_coef": 0.01,
+    "_comment_entropy": "熵正则化系数（探索奖励，建议: 0.001-0.01）",
+    
+    "max_grad_norm": 0.5,
+    "_comment_grad_norm": "梯度裁剪阈值",
+    
+    "ppo_epochs": 4,
+    "_comment_ppo_epochs": "每次迭代的PPO epoch数",
+    
+    "batch_size": 64,
+    "_comment_ppo_batch": "PPO批次大小"
+  },
+
+  "ga_expert": {
+    "_comment": "GA专家参数（改进1）",
+    "iterations": 100,
+    "_comment_ga_iter": "GA迭代次数（建议: 20-50，越多质量越高但越慢）",
+    
+    "pop_size": 50,
+    "_comment_pop": "种群大小（建议: 20-50）",
+    
+    "subpopulations": 3,
+    "_comment_subpop": "子种群数（建议: 1-5）",
+    
+    "elite_size": 5,
+    "_comment_elite": "精英保留数量",
+    
+    "migration_interval": 5,
+    "_comment_migration": "迁移间隔（代数）",
+    
+    "migration_rate": 0.1,
+    "_comment_migration_rate": "迁移比例",
+    
+    "time_limit": 660,
+    "_comment_time": "GA运行时间限制（秒，0表示无限制）"
+  },
+
+  "data_collection": {
+    "_comment": "数据收集参数",
+    "max_files_per_source": 100,
+    "_comment_max_files": "每个来源最多处理的文件数（0表示全部）",
+    
+    "use_quick_mode": false,
+    "_comment_quick": "快速模式（减少GA迭代，用于测试）",
+    
+    "min_samples_required": 1000,
+    "_comment_min_samples": "最少样本数要求",
+    
+    "save_interval": 100,
+    "_comment_save_int": "保存间隔（样本数）"
+  },
+
+  "evaluation": {
+    "_comment": "评估参数",
+    "num_runs": 5,
+    "_comment_runs": "每个实例运行次数（取平均）",
+    
+    "beam_width": 3,
+    "_comment_beam": "束搜索宽度（1=贪婪，越大越慢但可能更好）",
+    
+    "save_visualization": true,
+    "_comment_vis": "是否保存可视化结果",
+    
+    "compare_with_sota": true,
+    "_comment_sota": "是否与SOTA对比"
+  },
+
+  "device": {
+    "_comment": "设备配置",
+    "use_cuda": true,
+    "_comment_cuda": "是否使用CUDA（自动检测可用性）",
+    
+    "cuda_device": 0,
+    "_comment_device": "CUDA设备ID",
+
+    "device": "cuda",
+    "_comment_device_str": "设备字符串（兼容旧代码）",
+    
+    "num_workers": 4,
+    "_comment_workers": "数据加载线程数"
+  },
+
+  "logging": {
+    "_comment": "日志配置",
+    "level": "INFO",
+    "_comment_level": "日志级别: DEBUG, INFO, WARNING, ERROR",
+    
+    "save_to_file": true,
+    "_comment_save_log": "是否保存日志到文件",
+    
+    "log_dir": "D:/yolo/fjsp_jyh/IL/logs",
+    "_comment_log_dir": "日志目录"
+  },
+
+  "debug": {
+    "_comment": "调试选项",
+    "verify_shapes": true,
+    "_comment_shapes": "验证张量形状",
+    
+    "print_model_summary": true,
+    "_comment_summary": "打印模型结构",
+    
+    "profile_time": false,
+    "_comment_profile": "性能分析（会减慢运行）"
+  }
+}
