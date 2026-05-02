@@ -45,20 +45,26 @@ class PointerNetwork(nn.Module):
         self.hidden_dim = hidden_dim
         self.num_heads = num_heads
         
-        # Multi-head attention for pointer mechanism
+        # Transformer-style candidate self-attention (secondary information distillation)
+        self.candidate_self_attn = nn.MultiheadAttention(
+            embed_dim=hidden_dim,
+            num_heads=num_heads,
+            dropout=dropout,
+            batch_first=True
+        )
+
+        # Query-Candidate projections
         self.query_proj = nn.Linear(hidden_dim, hidden_dim)
         self.key_proj = nn.Linear(hidden_dim, hidden_dim)
-        self.value_proj = nn.Linear(hidden_dim, hidden_dim)
-        
-        self.scale = math.sqrt(hidden_dim)
+
+        self.scale = math.sqrt(hidden_dim // max(num_heads, 1))
         self.dropout = nn.Dropout(dropout)
         
-        # Output projection
-        self.output_proj = nn.Sequential(
+        # Residual projection
+        self.candidate_residual = nn.Sequential(
             nn.Linear(hidden_dim, hidden_dim),
             nn.ReLU(),
-            nn.Dropout(dropout),
-            nn.Linear(hidden_dim, 1)
+            nn.Dropout(dropout)
         )
     
     def forward(self, query: torch.Tensor, 
@@ -87,14 +93,16 @@ class PointerNetwork(nn.Module):
         """
         num_candidates = candidates.shape[0]
         
-        # Project query and candidates
+        # 1) Candidate self-attention: model competition among eligible items
+        # [num_candidates, hidden_dim] -> [1, num_candidates, hidden_dim]
+        candidate_seq = candidates.unsqueeze(0)
+        attn_candidates, _ = self.candidate_self_attn(candidate_seq, candidate_seq, candidate_seq)
+        attn_candidates = attn_candidates.squeeze(0)
+        refined_candidates = candidates + self.candidate_residual(attn_candidates)
+
+        # 2) Query-candidate scoring
         q = self.query_proj(query)  # [hidden_dim]
-        k = self.key_proj(candidates)  # [num_candidates, hidden_dim]
-        v = self.value_proj(candidates)  # [num_candidates, hidden_dim]
-        
-        # Compute attention scores
-        # q: [hidden_dim] -> [1, hidden_dim]
-        # k: [num_candidates, hidden_dim]
+        k = self.key_proj(refined_candidates)  # [num_candidates, hidden_dim]
         scores = torch.matmul(k, q) / self.scale  # [num_candidates]
         
         # Apply mask
@@ -102,22 +110,7 @@ class PointerNetwork(nn.Module):
             # 将非法动作的分数设为负无穷
             scores = scores.masked_fill(mask == 0, float('-inf'))
         
-        # Compute attention weights
-        attn_weights = F.softmax(scores, dim=0)  # [num_candidates]
-        attn_weights = self.dropout(attn_weights)
-        
-        # Weighted sum of values
-        context = torch.matmul(attn_weights.unsqueeze(0), v)  # [1, hidden_dim]
-        context = context.squeeze(0)  # [hidden_dim]
-        
-        # Combine with query
-        combined = query + context  # [hidden_dim]
-        
-        # Output logits for each candidate
-        # 使用原始scores作为logits（加上一个小网络可以进一步优化）
-        logits = scores  # [num_candidates]
-        
-        return logits
+        return scores
 
 
 class BilinearPointer(nn.Module):

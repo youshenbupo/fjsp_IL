@@ -3,7 +3,8 @@ Test script for FJSP Graph Builder and GNN
 """
 import sys
 import os
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from pathlib import Path
+sys.path.insert(0, Path(__file__).resolve().parent.parent.as_posix())
 
 import torch
 import numpy as np
@@ -182,5 +183,5 @@ def main():
 
 if __name__ == '__main__':
     # Change to project root
-    os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    os.chdir(Path(__file__).resolve().parent.parent.as_posix())
     main()

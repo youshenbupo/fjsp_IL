@@ -72,11 +72,11 @@ class StateFeatureExtractor:
         return np.array(features[:self.feature_dim], dtype=np.float32)
     
     def _global_features(self, state) -> list:
-        """Extract global scheduling features.
+        """Extract global scheduling features (enhanced with critical path estimate).
         
         Computes global statistics about the scheduling state including
-        progress, makespan information, job and machine counts, and
-        various aggregated statistics.
+        progress, makespan information, job and machine counts, critical path
+        estimate, and various aggregated statistics.
         
         Args:
             state (dict): Environment state dictionary with the same structure
@@ -86,6 +86,19 @@ class StateFeatureExtractor:
             list: List of 16 global feature values (float).
         """
         progress = state['scheduled_count'] / max(state['total_operations'], 1)
+        
+        # 估算关键路径长度：所有工件中剩余加工时间最长的
+        # 使用剩余工序数 * 平均加工时间作为粗略估计
+        est_critical_path = 0
+        if len(state['job_remaining_ops']) > 0:
+            for j_id in range(state['job_num']):
+                rem_ops = state['job_remaining_ops'][j_id]
+                ready_time = state['job_ready_time'][j_id]
+                # 粗略估计：剩余工序数 * 50（假设平均加工时间）
+                est_completion = ready_time + rem_ops * 50.0
+                est_critical_path = max(est_critical_path, est_completion)
+        
+        total_est_work = sum(state['job_remaining_ops']) * 50.0 if len(state['job_remaining_ops']) > 0 else 1
         
         return [
             progress,
@@ -102,15 +115,18 @@ class StateFeatureExtractor:
             np.std(state['job_remaining_ops']) if len(state['job_remaining_ops']) > 0 else 0,
             np.mean(state['job_ready_time']) / max(max(state['job_ready_time']), 1),
             np.std(state['job_ready_time']) if len(state['job_ready_time']) > 0 else 0,
-            max(state['job_remaining_ops']) / max(max(state['job_remaining_ops']), 1),
-            min(state['job_remaining_ops']) / max(max(state['job_remaining_ops']), 1),
+            # [14] 预估关键路径长度 / 总预估工作量
+            est_critical_path / max(total_est_work, 1),
+            # [15] 当前makespan与预估关键路径的比值
+            state['current_makespan'] / max(est_critical_path, 1),
         ]
     
     def _machine_features(self, state) -> list:
-        """Extract machine state features.
+        """Extract machine state features (enhanced with bottleneck awareness).
         
         Computes statistical features related to machine states including
-        available times, workloads, percentiles, and top values.
+        available times, workloads, percentiles, top values, and queue waiting
+        time variance (bottleneck indicator).
         
         Args:
             state (dict): Environment state dictionary containing:
@@ -130,7 +146,14 @@ class StateFeatureExtractor:
         max_avail = max(avail_times.max(), 1)
         max_workload = max(workloads.max(), 1)
         
-        return [
+        # 计算利用率列表（用于瓶颈检测）
+        utilizations = []
+        for i in range(len(avail_times)):
+            util = workloads[i] / max(avail_times[i], 1)
+            utilizations.append(util)
+        utilizations = np.array(utilizations)
+        
+        features = [
             avail_times.mean() / max_avail,
             avail_times.std() / max_avail,
             avail_times.min() / max_avail,
@@ -150,6 +173,21 @@ class StateFeatureExtractor:
             *list(np.sort(avail_times)[-5:] / max_avail)[:5],
             *list(np.sort(workloads)[-5:] / max_workload)[:5],
         ]
+        
+        # 替换最后两个特征（原来是top2 avail_times）为瓶颈指标
+        # [22] 利用率方差（瓶颈指标：方差越大，瓶颈越明显）
+        if len(utilizations) > 0:
+            features[22] = utilizations.std()
+        else:
+            features[22] = 0.0
+        
+        # [23] 最大利用率（瓶颈指标：最大利用率越高，瓶颈越严重）
+        if len(utilizations) > 0:
+            features[23] = utilizations.max()
+        else:
+            features[23] = 0.0
+        
+        return features
     
     def _job_features(self, state) -> list:
         """Extract job state features.

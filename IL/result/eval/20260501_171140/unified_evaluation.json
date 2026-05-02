@@ -1,0 +1,95 @@
+{
+  "mk01": {
+    "best": 153,
+    "mean": 153.0,
+    "std": 0.0,
+    "sota": 40,
+    "gap": 282.5,
+    "fallback_actions": 0,
+    "deadlock_advances": 0
+  },
+  "mk02": {
+    "best": 148,
+    "mean": 148.0,
+    "std": 0.0,
+    "sota": 27,
+    "gap": 448.1481481481482,
+    "fallback_actions": 0,
+    "deadlock_advances": 0
+  },
+  "mk03": {
+    "best": 398,
+    "mean": 398.0,
+    "std": 0.0,
+    "sota": 204,
+    "gap": 95.09803921568627,
+    "fallback_actions": 0,
+    "deadlock_advances": 0
+  },
+  "mk04": {
+    "best": 174,
+    "mean": 174.0,
+    "std": 0.0,
+    "sota": 64,
+    "gap": 171.875,
+    "fallback_actions": 0,
+    "deadlock_advances": 0
+  },
+  "mk05": {
+    "best": 341,
+    "mean": 341.0,
+    "std": 0.0,
+    "sota": 173,
+    "gap": 97.10982658959537,
+    "fallback_actions": 0,
+    "deadlock_advances": 0
+  },
+  "mk06": {
+    "best": 165,
+    "mean": 165.0,
+    "std": 0.0,
+    "sota": 69,
+    "gap": 139.1304347826087,
+    "fallback_actions": 0,
+    "deadlock_advances": 0
+  },
+  "mk07": {
+    "best": 311,
+    "mean": 311.0,
+    "std": 0.0,
+    "sota": 146,
+    "gap": 113.013698630137,
+    "fallback_actions": 0,
+    "deadlock_advances": 0
+  },
+  "mk08": {
+    "best": 711,
+    "mean": 711.0,
+    "std": 0.0,
+    "sota": 527,
+    "gap": 34.9146110056926,
+    "fallback_actions": 0,
+    "deadlock_advances": 0
+  },
+  "mk09": {
+    "best": 740,
+    "mean": 740.0,
+    "std": 0.0,
+    "sota": 331,
+    "gap": 123.56495468277946,
+    "fallback_actions": 0,
+    "deadlock_advances": 0
+  },
+  "mk10": {
+    "best": 647,
+    "mean": 647.0,
+    "std": 0.0,
+    "sota": 222,
+    "gap": 191.44144144144144,
+    "fallback_actions": 0,
+    "deadlock_advances": 0
+  },
+  "summary": {
+    "average_gap": 169.67961544960892
+  }
+}

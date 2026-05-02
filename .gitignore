@@ -80,3 +80,7 @@ Thumbs.db
 tmp/
 temp/
 *.tmp
+
+# Project publishing exclusions
+docs/
+ALGORITHM.pdf

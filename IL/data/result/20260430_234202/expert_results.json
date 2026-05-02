@@ -1,0 +1,4143 @@
+{
+  "expert_type": "GA",
+  "stats": {
+    "Barnes": {
+      "files": 1,
+      "episodes": 1,
+      "samples": 100,
+      "avg_ga_makespan": 1047.0,
+      "avg_replay_makespan": 1149.0
+    },
+    "Dauzere": {
+      "files": 1,
+      "episodes": 1,
+      "samples": 196,
+      "avg_ga_makespan": 2798.0,
+      "avg_replay_makespan": 3202.0
+    },
+    "Hurink_edata": {
+      "files": 1,
+      "episodes": 1,
+      "samples": 50,
+      "avg_ga_makespan": 699.0,
+      "avg_replay_makespan": 764.0
+    },
+    "Hurink_rdata": {
+      "files": 1,
+      "episodes": 1,
+      "samples": 50,
+      "avg_ga_makespan": 642.0,
+      "avg_replay_makespan": 644.0
+    },
+    "Hurink_vdata": {
+      "files": 1,
+      "episodes": 1,
+      "samples": 50,
+      "avg_ga_makespan": 652.0,
+      "avg_replay_makespan": 742.0
+    }
+  },
+  "total_samples": 446,
+  "total_episodes": 5,
+  "results": [
+    {
+      "filename": "mt10c1",
+      "episode": 1,
+      "ga_makespan": 1047.0,
+      "replay_makespan": 1149.0,
+      "makespan_delta": 102.0,
+      "num_operations": 100,
+      "num_samples": 100,
+      "job_sequence": [
+        1,
+        2,
+        5,
+        4,
+        8,
+        3,
+        0,
+        6,
+        9,
+        7,
+        1,
+        8,
+        5,
+        2,
+        4,
+        0,
+        7,
+        3,
+        2,
+        4,
+        7,
+        6,
+        1,
+        2,
+        6,
+        1,
+        9,
+        1,
+        3,
+        6,
+        9,
+        8,
+        5,
+        1,
+        3,
+        2,
+        6,
+        5,
+        6,
+        0,
+        6,
+        8,
+        9,
+        9,
+        0,
+        4,
+        2,
+        3,
+        6,
+        3,
+        8,
+        7,
+        9,
+        1,
+        5,
+        4,
+        2,
+        0,
+        1,
+        2,
+        8,
+        4,
+        9,
+        8,
+        6,
+        0,
+        7,
+        6,
+        3,
+        2,
+        1,
+        4,
+        8,
+        2,
+        5,
+        7,
+        9,
+        4,
+        0,
+        3,
+        9,
+        5,
+        7,
+        1,
+        7,
+        5,
+        0,
+        7,
+        3,
+        9,
+        3,
+        8,
+        8,
+        5,
+        5,
+        4,
+        0,
+        4,
+        7,
+        0
+      ],
+      "machine_sequence": [
+        1,
+        2,
+        3,
+        3,
+        11,
+        2,
+        11,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        11,
+        11,
+        2,
+        1,
+        3,
+        4,
+        2,
+        2,
+        11,
+        5,
+        3,
+        4,
+        10,
+        1,
+        4,
+        11,
+        3,
+        3,
+        4,
+        6,
+        2,
+        5,
+        9,
+        7,
+        4,
+        6,
+        3,
+        10,
+        6,
+        7,
+        9,
+        4,
+        6,
+        6,
+        7,
+        9,
+        9,
+        3,
+        6,
+        10,
+        7,
+        9,
+        4,
+        8,
+        5,
+        6,
+        7,
+        10,
+        5,
+        6,
+        7,
+        8,
+        6,
+        5,
+        5,
+        8,
+        10,
+        8,
+        9,
+        8,
+        5,
+        10,
+        7,
+        4,
+        8,
+        7,
+        4,
+        5,
+        11,
+        9,
+        9,
+        10,
+        7,
+        8,
+        8,
+        10,
+        8,
+        6,
+        5,
+        9,
+        5,
+        8,
+        10,
+        9,
+        7,
+        4,
+        10
+      ],
+      "schedule_details": [
+        {
+          "step": 0,
+          "job_id": 1,
+          "operation_index": 0,
+          "machine_id": 0,
+          "start_time": 0.0
+        },
+        {
+          "step": 1,
+          "job_id": 2,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 2,
+          "job_id": 5,
+          "operation_index": 0,
+          "machine_id": 2,
+          "start_time": 0.0
+        },
+        {
+          "step": 3,
+          "job_id": 4,
+          "operation_index": 0,
+          "machine_id": 2,
+          "start_time": 0.0
+        },
+        {
+          "step": 4,
+          "job_id": 8,
+          "operation_index": 0,
+          "machine_id": 10,
+          "start_time": 0.0
+        },
+        {
+          "step": 5,
+          "job_id": 3,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 6,
+          "job_id": 0,
+          "operation_index": 0,
+          "machine_id": 10,
+          "start_time": 0.0
+        },
+        {
+          "step": 7,
+          "job_id": 6,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 8,
+          "job_id": 9,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 9,
+          "job_id": 7,
+          "operation_index": 0,
+          "machine_id": 2,
+          "start_time": 0.0
+        },
+        {
+          "step": 10,
+          "job_id": 1,
+          "operation_index": 1,
+          "machine_id": 2,
+          "start_time": 43.0
+        },
+        {
+          "step": 11,
+          "job_id": 8,
+          "operation_index": 1,
+          "machine_id": 1,
+          "start_time": 76.0
+        },
+        {
+          "step": 12,
+          "job_id": 5,
+          "operation_index": 1,
+          "machine_id": 1,
+          "start_time": 84.0
+        },
+        {
+          "step": 13,
+          "job_id": 2,
+          "operation_index": 1,
+          "machine_id": 10,
+          "start_time": 91.0
+        },
+        {
+          "step": 14,
+          "job_id": 4,
+          "operation_index": 1,
+          "machine_id": 10,
+          "start_time": 98.0
+        },
+        {
+          "step": 15,
+          "job_id": 0,
+          "operation_index": 1,
+          "machine_id": 1,
+          "start_time": 105.0
+        },
+        {
+          "step": 16,
+          "job_id": 7,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 129.0
+        },
+        {
+          "step": 17,
+          "job_id": 3,
+          "operation_index": 1,
+          "machine_id": 2,
+          "start_time": 172.0
+        },
+        {
+          "step": 18,
+          "job_id": 2,
+          "operation_index": 2,
+          "machine_id": 3,
+          "start_time": 190.0
+        },
+        {
+          "step": 19,
+          "job_id": 4,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 196.0
+        },
+        {
+          "step": 20,
+          "job_id": 7,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 215.0
+        },
+        {
+          "step": 21,
+          "job_id": 6,
+          "operation_index": 1,
+          "machine_id": 10,
+          "start_time": 218.0
+        },
+        {
+          "step": 22,
+          "job_id": 1,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 219.0
+        },
+        {
+          "step": 23,
+          "job_id": 2,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 229.0
+        },
+        {
+          "step": 24,
+          "job_id": 6,
+          "operation_index": 2,
+          "machine_id": 3,
+          "start_time": 255.0
+        },
+        {
+          "step": 25,
+          "job_id": 1,
+          "operation_index": 3,
+          "machine_id": 9,
+          "start_time": 294.0
+        },
+        {
+          "step": 26,
+          "job_id": 9,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 303.0
+        },
+        {
+          "step": 27,
+          "job_id": 1,
+          "operation_index": 4,
+          "machine_id": 3,
+          "start_time": 305.0
+        },
+        {
+          "step": 28,
+          "job_id": 3,
+          "operation_index": 2,
+          "machine_id": 10,
+          "start_time": 314.0
+        },
+        {
+          "step": 29,
+          "job_id": 6,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 316.0
+        },
+        {
+          "step": 30,
+          "job_id": 9,
+          "operation_index": 2,
+          "machine_id": 2,
+          "start_time": 316.0
+        },
+        {
+          "step": 31,
+          "job_id": 8,
+          "operation_index": 2,
+          "machine_id": 3,
+          "start_time": 372.0
+        },
+        {
+          "step": 32,
+          "job_id": 5,
+          "operation_index": 2,
+          "machine_id": 5,
+          "start_time": 374.0
+        },
+        {
+          "step": 33,
+          "job_id": 1,
+          "operation_index": 5,
+          "machine_id": 1,
+          "start_time": 385.0
+        },
+        {
+          "step": 34,
+          "job_id": 3,
+          "operation_index": 3,
+          "machine_id": 4,
+          "start_time": 385.0
+        },
+        {
+          "step": 35,
+          "job_id": 2,
+          "operation_index": 4,
+          "machine_id": 8,
+          "start_time": 388.0
+        },
+        {
+          "step": 36,
+          "job_id": 6,
+          "operation_index": 4,
+          "machine_id": 6,
+          "start_time": 401.0
+        },
+        {
+          "step": 37,
+          "job_id": 5,
+          "operation_index": 3,
+          "machine_id": 3,
+          "start_time": 426.0
+        },
+        {
+          "step": 38,
+          "job_id": 6,
+          "operation_index": 5,
+          "machine_id": 5,
+          "start_time": 433.0
+        },
+        {
+          "step": 39,
+          "job_id": 0,
+          "operation_index": 2,
+          "machine_id": 2,
+          "start_time": 452.0
+        },
+        {
+          "step": 40,
+          "job_id": 6,
+          "operation_index": 6,
+          "machine_id": 9,
+          "start_time": 454.0
+        },
+        {
+          "step": 41,
+          "job_id": 8,
+          "operation_index": 3,
+          "machine_id": 5,
+          "start_time": 461.0
+        },
+        {
+          "step": 42,
+          "job_id": 9,
+          "operation_index": 3,
+          "machine_id": 6,
+          "start_time": 462.0
+        },
+        {
+          "step": 43,
+          "job_id": 9,
+          "operation_index": 4,
+          "machine_id": 8,
+          "start_time": 469.0
+        },
+        {
+          "step": 44,
+          "job_id": 0,
+          "operation_index": 3,
+          "machine_id": 3,
+          "start_time": 471.0
+        },
+        {
+          "step": 45,
+          "job_id": 4,
+          "operation_index": 3,
+          "machine_id": 5,
+          "start_time": 474.0
+        },
+        {
+          "step": 46,
+          "job_id": 2,
+          "operation_index": 5,
+          "machine_id": 5,
+          "start_time": 478.0
+        },
+        {
+          "step": 47,
+          "job_id": 3,
+          "operation_index": 4,
+          "machine_id": 6,
+          "start_time": 484.0
+        },
+        {
+          "step": 48,
+          "job_id": 6,
+          "operation_index": 7,
+          "machine_id": 8,
+          "start_time": 486.0
+        },
+        {
+          "step": 49,
+          "job_id": 3,
+          "operation_index": 5,
+          "machine_id": 8,
+          "start_time": 493.0
+        },
+        {
+          "step": 50,
+          "job_id": 8,
+          "operation_index": 4,
+          "machine_id": 2,
+          "start_time": 512.0
+        },
+        {
+          "step": 51,
+          "job_id": 7,
+          "operation_index": 3,
+          "machine_id": 5,
+          "start_time": 520.0
+        },
+        {
+          "step": 52,
+          "job_id": 9,
+          "operation_index": 5,
+          "machine_id": 9,
+          "start_time": 542.0
+        },
+        {
+          "step": 53,
+          "job_id": 1,
+          "operation_index": 6,
+          "machine_id": 6,
+          "start_time": 548.0
+        },
+        {
+          "step": 54,
+          "job_id": 5,
+          "operation_index": 4,
+          "machine_id": 8,
+          "start_time": 556.0
+        },
+        {
+          "step": 55,
+          "job_id": 4,
+          "operation_index": 4,
+          "machine_id": 3,
+          "start_time": 573.0
+        },
+        {
+          "step": 56,
+          "job_id": 2,
+          "operation_index": 6,
+          "machine_id": 7,
+          "start_time": 583.0
+        },
+        {
+          "step": 57,
+          "job_id": 0,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 592.0
+        },
+        {
+          "step": 58,
+          "job_id": 1,
+          "operation_index": 7,
+          "machine_id": 5,
+          "start_time": 594.0
+        },
+        {
+          "step": 59,
+          "job_id": 2,
+          "operation_index": 7,
+          "machine_id": 6,
+          "start_time": 595.0
+        },
+        {
+          "step": 60,
+          "job_id": 8,
+          "operation_index": 5,
+          "machine_id": 9,
+          "start_time": 597.0
+        },
+        {
+          "step": 61,
+          "job_id": 4,
+          "operation_index": 5,
+          "machine_id": 4,
+          "start_time": 618.0
+        },
+        {
+          "step": 62,
+          "job_id": 9,
+          "operation_index": 6,
+          "machine_id": 5,
+          "start_time": 618.0
+        },
+        {
+          "step": 63,
+          "job_id": 8,
+          "operation_index": 6,
+          "machine_id": 6,
+          "start_time": 629.0
+        },
+        {
+          "step": 64,
+          "job_id": 6,
+          "operation_index": 8,
+          "machine_id": 7,
+          "start_time": 631.0
+        },
+        {
+          "step": 65,
+          "job_id": 0,
+          "operation_index": 5,
+          "machine_id": 5,
+          "start_time": 641.0
+        },
+        {
+          "step": 66,
+          "job_id": 7,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 657.0
+        },
+        {
+          "step": 67,
+          "job_id": 6,
+          "operation_index": 9,
+          "machine_id": 4,
+          "start_time": 661.0
+        },
+        {
+          "step": 68,
+          "job_id": 3,
+          "operation_index": 6,
+          "machine_id": 7,
+          "start_time": 683.0
+        },
+        {
+          "step": 69,
+          "job_id": 2,
+          "operation_index": 8,
+          "machine_id": 9,
+          "start_time": 684.0
+        },
+        {
+          "step": 70,
+          "job_id": 1,
+          "operation_index": 8,
+          "machine_id": 7,
+          "start_time": 703.0
+        },
+        {
+          "step": 71,
+          "job_id": 4,
+          "operation_index": 6,
+          "machine_id": 8,
+          "start_time": 710.0
+        },
+        {
+          "step": 72,
+          "job_id": 8,
+          "operation_index": 7,
+          "machine_id": 7,
+          "start_time": 724.0
+        },
+        {
+          "step": 73,
+          "job_id": 2,
+          "operation_index": 9,
+          "machine_id": 4,
+          "start_time": 729.0
+        },
+        {
+          "step": 74,
+          "job_id": 5,
+          "operation_index": 5,
+          "machine_id": 9,
+          "start_time": 731.0
+        },
+        {
+          "step": 75,
+          "job_id": 7,
+          "operation_index": 5,
+          "machine_id": 6,
+          "start_time": 742.0
+        },
+        {
+          "step": 76,
+          "job_id": 9,
+          "operation_index": 7,
+          "machine_id": 3,
+          "start_time": 750.0
+        },
+        {
+          "step": 77,
+          "job_id": 4,
+          "operation_index": 7,
+          "machine_id": 7,
+          "start_time": 752.0
+        },
+        {
+          "step": 78,
+          "job_id": 0,
+          "operation_index": 6,
+          "machine_id": 6,
+          "start_time": 761.0
+        },
+        {
+          "step": 79,
+          "job_id": 3,
+          "operation_index": 7,
+          "machine_id": 3,
+          "start_time": 768.0
+        },
+        {
+          "step": 80,
+          "job_id": 9,
+          "operation_index": 8,
+          "machine_id": 4,
+          "start_time": 802.0
+        },
+        {
+          "step": 81,
+          "job_id": 5,
+          "operation_index": 6,
+          "machine_id": 10,
+          "start_time": 803.0
+        },
+        {
+          "step": 82,
+          "job_id": 7,
+          "operation_index": 6,
+          "machine_id": 8,
+          "start_time": 830.0
+        },
+        {
+          "step": 83,
+          "job_id": 1,
+          "operation_index": 9,
+          "machine_id": 8,
+          "start_time": 840.0
+        },
+        {
+          "step": 84,
+          "job_id": 7,
+          "operation_index": 7,
+          "machine_id": 9,
+          "start_time": 849.0
+        },
+        {
+          "step": 85,
+          "job_id": 5,
+          "operation_index": 7,
+          "machine_id": 6,
+          "start_time": 850.0
+        },
+        {
+          "step": 86,
+          "job_id": 0,
+          "operation_index": 7,
+          "machine_id": 7,
+          "start_time": 892.0
+        },
+        {
+          "step": 87,
+          "job_id": 7,
+          "operation_index": 8,
+          "machine_id": 7,
+          "start_time": 897.0
+        },
+        {
+          "step": 88,
+          "job_id": 3,
+          "operation_index": 8,
+          "machine_id": 9,
+          "start_time": 900.0
+        },
+        {
+          "step": 89,
+          "job_id": 9,
+          "operation_index": 9,
+          "machine_id": 7,
+          "start_time": 920.0
+        },
+        {
+          "step": 90,
+          "job_id": 3,
+          "operation_index": 9,
+          "machine_id": 5,
+          "start_time": 922.0
+        },
+        {
+          "step": 91,
+          "job_id": 8,
+          "operation_index": 8,
+          "machine_id": 4,
+          "start_time": 929.0
+        },
+        {
+          "step": 92,
+          "job_id": 8,
+          "operation_index": 9,
+          "machine_id": 8,
+          "start_time": 955.0
+        },
+        {
+          "step": 93,
+          "job_id": 5,
+          "operation_index": 8,
+          "machine_id": 4,
+          "start_time": 957.0
+        },
+        {
+          "step": 94,
+          "job_id": 5,
+          "operation_index": 9,
+          "machine_id": 7,
+          "start_time": 963.0
+        },
+        {
+          "step": 95,
+          "job_id": 4,
+          "operation_index": 8,
+          "machine_id": 9,
+          "start_time": 978.0
+        },
+        {
+          "step": 96,
+          "job_id": 0,
+          "operation_index": 8,
+          "machine_id": 8,
+          "start_time": 1034.0
+        },
+        {
+          "step": 97,
+          "job_id": 4,
+          "operation_index": 9,
+          "machine_id": 6,
+          "start_time": 1050.0
+        },
+        {
+          "step": 98,
+          "job_id": 7,
+          "operation_index": 9,
+          "machine_id": 3,
+          "start_time": 1070.0
+        },
+        {
+          "step": 99,
+          "job_id": 0,
+          "operation_index": 9,
+          "machine_id": 9,
+          "start_time": 1078.0
+        }
+      ],
+      "episode_seconds": 8.542250633239746,
+      "timestamp": "2026-04-30T23:42:11.335609"
+    },
+    {
+      "filename": "01a",
+      "episode": 1,
+      "ga_makespan": 2798.0,
+      "replay_makespan": 3202.0,
+      "makespan_delta": 404.0,
+      "num_operations": 196,
+      "num_samples": 196,
+      "job_sequence": [
+        4,
+        5,
+        7,
+        9,
+        1,
+        8,
+        0,
+        2,
+        3,
+        6,
+        1,
+        7,
+        8,
+        0,
+        4,
+        5,
+        2,
+        5,
+        9,
+        1,
+        3,
+        2,
+        7,
+        6,
+        5,
+        1,
+        2,
+        8,
+        4,
+        7,
+        1,
+        2,
+        9,
+        0,
+        8,
+        4,
+        9,
+        3,
+        1,
+        7,
+        2,
+        4,
+        3,
+        0,
+        0,
+        6,
+        3,
+        8,
+        7,
+        3,
+        5,
+        9,
+        6,
+        6,
+        8,
+        1,
+        2,
+        2,
+        4,
+        6,
+        3,
+        0,
+        2,
+        9,
+        6,
+        7,
+        8,
+        5,
+        1,
+        3,
+        6,
+        4,
+        2,
+        0,
+        6,
+        1,
+        8,
+        3,
+        9,
+        0,
+        3,
+        4,
+        9,
+        7,
+        0,
+        2,
+        5,
+        3,
+        4,
+        6,
+        9,
+        1,
+        5,
+        7,
+        8,
+        0,
+        6,
+        3,
+        0,
+        7,
+        2,
+        6,
+        7,
+        0,
+        6,
+        2,
+        4,
+        9,
+        7,
+        1,
+        5,
+        6,
+        9,
+        2,
+        8,
+        1,
+        3,
+        7,
+        0,
+        2,
+        6,
+        3,
+        4,
+        7,
+        2,
+        8,
+        6,
+        1,
+        0,
+        2,
+        5,
+        8,
+        3,
+        9,
+        4,
+        3,
+        7,
+        0,
+        6,
+        1,
+        1,
+        2,
+        5,
+        1,
+        8,
+        2,
+        9,
+        5,
+        4,
+        5,
+        2,
+        3,
+        9,
+        5,
+        3,
+        5,
+        7,
+        9,
+        7,
+        1,
+        9,
+        8,
+        1,
+        1,
+        9,
+        8,
+        4,
+        1,
+        2,
+        2,
+        9,
+        2,
+        9,
+        7,
+        8,
+        4,
+        7,
+        8,
+        7,
+        4,
+        8,
+        4,
+        7,
+        4,
+        7,
+        4,
+        8,
+        8,
+        7,
+        8,
+        4,
+        7,
+        8,
+        7,
+        4,
+        8
+      ],
+      "machine_sequence": [
+        2,
+        4,
+        3,
+        4,
+        1,
+        5,
+        1,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        5,
+        1,
+        5,
+        2,
+        1,
+        3,
+        4,
+        4,
+        3,
+        3,
+        1,
+        5,
+        5,
+        4,
+        4,
+        2,
+        5,
+        1,
+        5,
+        5,
+        4,
+        5,
+        2,
+        3,
+        2,
+        5,
+        3,
+        1,
+        4,
+        5,
+        2,
+        1,
+        1,
+        5,
+        3,
+        5,
+        3,
+        2,
+        1,
+        1,
+        5,
+        2,
+        2,
+        5,
+        4,
+        3,
+        5,
+        3,
+        5,
+        2,
+        5,
+        3,
+        5,
+        4,
+        2,
+        1,
+        4,
+        4,
+        1,
+        5,
+        5,
+        4,
+        1,
+        2,
+        2,
+        3,
+        2,
+        1,
+        5,
+        3,
+        3,
+        2,
+        4,
+        3,
+        1,
+        3,
+        3,
+        3,
+        2,
+        3,
+        5,
+        4,
+        3,
+        5,
+        2,
+        5,
+        1,
+        5,
+        3,
+        1,
+        1,
+        3,
+        2,
+        2,
+        4,
+        3,
+        4,
+        3,
+        1,
+        4,
+        4,
+        2,
+        1,
+        4,
+        1,
+        2,
+        1,
+        2,
+        1,
+        5,
+        5,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        4,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        5,
+        5,
+        5,
+        1,
+        2,
+        2,
+        1,
+        1,
+        3,
+        2,
+        4,
+        2,
+        5,
+        4,
+        1,
+        2,
+        5,
+        4,
+        1,
+        2,
+        4,
+        4,
+        3,
+        1,
+        5,
+        5,
+        5,
+        5,
+        2,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        2,
+        2,
+        4,
+        1,
+        1,
+        4,
+        1,
+        4,
+        5,
+        2,
+        2,
+        2,
+        4,
+        3,
+        5,
+        3,
+        5,
+        3,
+        5,
+        4,
+        4,
+        1
+      ],
+      "schedule_details": [
+        {
+          "step": 0,
+          "job_id": 4,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 1,
+          "job_id": 5,
+          "operation_index": 0,
+          "machine_id": 3,
+          "start_time": 0.0
+        },
+        {
+          "step": 2,
+          "job_id": 7,
+          "operation_index": 0,
+          "machine_id": 2,
+          "start_time": 0.0
+        },
+        {
+          "step": 3,
+          "job_id": 9,
+          "operation_index": 0,
+          "machine_id": 3,
+          "start_time": 0.0
+        },
+        {
+          "step": 4,
+          "job_id": 1,
+          "operation_index": 0,
+          "machine_id": 0,
+          "start_time": 0.0
+        },
+        {
+          "step": 5,
+          "job_id": 8,
+          "operation_index": 0,
+          "machine_id": 4,
+          "start_time": 0.0
+        },
+        {
+          "step": 6,
+          "job_id": 0,
+          "operation_index": 0,
+          "machine_id": 0,
+          "start_time": 0.0
+        },
+        {
+          "step": 7,
+          "job_id": 2,
+          "operation_index": 0,
+          "machine_id": 2,
+          "start_time": 0.0
+        },
+        {
+          "step": 8,
+          "job_id": 3,
+          "operation_index": 0,
+          "machine_id": 2,
+          "start_time": 0.0
+        },
+        {
+          "step": 9,
+          "job_id": 6,
+          "operation_index": 0,
+          "machine_id": 2,
+          "start_time": 0.0
+        },
+        {
+          "step": 10,
+          "job_id": 1,
+          "operation_index": 1,
+          "machine_id": 1,
+          "start_time": 41.0
+        },
+        {
+          "step": 11,
+          "job_id": 7,
+          "operation_index": 1,
+          "machine_id": 1,
+          "start_time": 55.0
+        },
+        {
+          "step": 12,
+          "job_id": 8,
+          "operation_index": 1,
+          "machine_id": 2,
+          "start_time": 65.0
+        },
+        {
+          "step": 13,
+          "job_id": 0,
+          "operation_index": 1,
+          "machine_id": 2,
+          "start_time": 83.0
+        },
+        {
+          "step": 14,
+          "job_id": 4,
+          "operation_index": 1,
+          "machine_id": 1,
+          "start_time": 95.0
+        },
+        {
+          "step": 15,
+          "job_id": 5,
+          "operation_index": 1,
+          "machine_id": 4,
+          "start_time": 100.0
+        },
+        {
+          "step": 16,
+          "job_id": 2,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 128.0
+        },
+        {
+          "step": 17,
+          "job_id": 5,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 168.0
+        },
+        {
+          "step": 18,
+          "job_id": 9,
+          "operation_index": 1,
+          "machine_id": 1,
+          "start_time": 181.0
+        },
+        {
+          "step": 19,
+          "job_id": 1,
+          "operation_index": 2,
+          "machine_id": 0,
+          "start_time": 185.0
+        },
+        {
+          "step": 20,
+          "job_id": 3,
+          "operation_index": 1,
+          "machine_id": 2,
+          "start_time": 206.0
+        },
+        {
+          "step": 21,
+          "job_id": 2,
+          "operation_index": 2,
+          "machine_id": 3,
+          "start_time": 208.0
+        },
+        {
+          "step": 22,
+          "job_id": 7,
+          "operation_index": 2,
+          "machine_id": 3,
+          "start_time": 238.0
+        },
+        {
+          "step": 23,
+          "job_id": 6,
+          "operation_index": 1,
+          "machine_id": 2,
+          "start_time": 247.0
+        },
+        {
+          "step": 24,
+          "job_id": 5,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 251.0
+        },
+        {
+          "step": 25,
+          "job_id": 1,
+          "operation_index": 3,
+          "machine_id": 0,
+          "start_time": 271.0
+        },
+        {
+          "step": 26,
+          "job_id": 2,
+          "operation_index": 3,
+          "machine_id": 4,
+          "start_time": 291.0
+        },
+        {
+          "step": 27,
+          "job_id": 8,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 305.0
+        },
+        {
+          "step": 28,
+          "job_id": 4,
+          "operation_index": 2,
+          "machine_id": 3,
+          "start_time": 306.0
+        },
+        {
+          "step": 29,
+          "job_id": 7,
+          "operation_index": 3,
+          "machine_id": 3,
+          "start_time": 310.0
+        },
+        {
+          "step": 30,
+          "job_id": 1,
+          "operation_index": 4,
+          "machine_id": 1,
+          "start_time": 316.0
+        },
+        {
+          "step": 31,
+          "job_id": 2,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 330.0
+        },
+        {
+          "step": 32,
+          "job_id": 9,
+          "operation_index": 2,
+          "machine_id": 0,
+          "start_time": 347.0
+        },
+        {
+          "step": 33,
+          "job_id": 0,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 367.0
+        },
+        {
+          "step": 34,
+          "job_id": 8,
+          "operation_index": 3,
+          "machine_id": 4,
+          "start_time": 395.0
+        },
+        {
+          "step": 35,
+          "job_id": 4,
+          "operation_index": 3,
+          "machine_id": 3,
+          "start_time": 401.0
+        },
+        {
+          "step": 36,
+          "job_id": 9,
+          "operation_index": 3,
+          "machine_id": 4,
+          "start_time": 405.0
+        },
+        {
+          "step": 37,
+          "job_id": 3,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 437.0
+        },
+        {
+          "step": 38,
+          "job_id": 1,
+          "operation_index": 5,
+          "machine_id": 2,
+          "start_time": 438.0
+        },
+        {
+          "step": 39,
+          "job_id": 7,
+          "operation_index": 4,
+          "machine_id": 1,
+          "start_time": 456.0
+        },
+        {
+          "step": 40,
+          "job_id": 2,
+          "operation_index": 5,
+          "machine_id": 4,
+          "start_time": 493.0
+        },
+        {
+          "step": 41,
+          "job_id": 4,
+          "operation_index": 4,
+          "machine_id": 2,
+          "start_time": 499.0
+        },
+        {
+          "step": 42,
+          "job_id": 3,
+          "operation_index": 3,
+          "machine_id": 0,
+          "start_time": 503.0
+        },
+        {
+          "step": 43,
+          "job_id": 0,
+          "operation_index": 3,
+          "machine_id": 3,
+          "start_time": 515.0
+        },
+        {
+          "step": 44,
+          "job_id": 0,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 531.0
+        },
+        {
+          "step": 45,
+          "job_id": 6,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 537.0
+        },
+        {
+          "step": 46,
+          "job_id": 3,
+          "operation_index": 4,
+          "machine_id": 0,
+          "start_time": 547.0
+        },
+        {
+          "step": 47,
+          "job_id": 8,
+          "operation_index": 4,
+          "machine_id": 0,
+          "start_time": 551.0
+        },
+        {
+          "step": 48,
+          "job_id": 7,
+          "operation_index": 5,
+          "machine_id": 4,
+          "start_time": 591.0
+        },
+        {
+          "step": 49,
+          "job_id": 3,
+          "operation_index": 5,
+          "machine_id": 2,
+          "start_time": 603.0
+        },
+        {
+          "step": 50,
+          "job_id": 5,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 606.0
+        },
+        {
+          "step": 51,
+          "job_id": 9,
+          "operation_index": 4,
+          "machine_id": 2,
+          "start_time": 608.0
+        },
+        {
+          "step": 52,
+          "job_id": 6,
+          "operation_index": 3,
+          "machine_id": 1,
+          "start_time": 614.0
+        },
+        {
+          "step": 53,
+          "job_id": 6,
+          "operation_index": 4,
+          "machine_id": 0,
+          "start_time": 647.0
+        },
+        {
+          "step": 54,
+          "job_id": 8,
+          "operation_index": 5,
+          "machine_id": 0,
+          "start_time": 648.0
+        },
+        {
+          "step": 55,
+          "job_id": 1,
+          "operation_index": 6,
+          "machine_id": 4,
+          "start_time": 679.0
+        },
+        {
+          "step": 56,
+          "job_id": 2,
+          "operation_index": 6,
+          "machine_id": 1,
+          "start_time": 679.0
+        },
+        {
+          "step": 57,
+          "job_id": 2,
+          "operation_index": 7,
+          "machine_id": 1,
+          "start_time": 703.0
+        },
+        {
+          "step": 58,
+          "job_id": 4,
+          "operation_index": 5,
+          "machine_id": 4,
+          "start_time": 711.0
+        },
+        {
+          "step": 59,
+          "job_id": 6,
+          "operation_index": 5,
+          "machine_id": 3,
+          "start_time": 740.0
+        },
+        {
+          "step": 60,
+          "job_id": 3,
+          "operation_index": 6,
+          "machine_id": 2,
+          "start_time": 771.0
+        },
+        {
+          "step": 61,
+          "job_id": 0,
+          "operation_index": 5,
+          "machine_id": 4,
+          "start_time": 775.0
+        },
+        {
+          "step": 62,
+          "job_id": 2,
+          "operation_index": 8,
+          "machine_id": 2,
+          "start_time": 792.0
+        },
+        {
+          "step": 63,
+          "job_id": 9,
+          "operation_index": 5,
+          "machine_id": 4,
+          "start_time": 801.0
+        },
+        {
+          "step": 64,
+          "job_id": 6,
+          "operation_index": 6,
+          "machine_id": 1,
+          "start_time": 814.0
+        },
+        {
+          "step": 65,
+          "job_id": 7,
+          "operation_index": 6,
+          "machine_id": 4,
+          "start_time": 821.0
+        },
+        {
+          "step": 66,
+          "job_id": 8,
+          "operation_index": 6,
+          "machine_id": 2,
+          "start_time": 822.0
+        },
+        {
+          "step": 67,
+          "job_id": 5,
+          "operation_index": 5,
+          "machine_id": 4,
+          "start_time": 838.0
+        },
+        {
+          "step": 68,
+          "job_id": 1,
+          "operation_index": 7,
+          "machine_id": 3,
+          "start_time": 869.0
+        },
+        {
+          "step": 69,
+          "job_id": 3,
+          "operation_index": 7,
+          "machine_id": 1,
+          "start_time": 870.0
+        },
+        {
+          "step": 70,
+          "job_id": 6,
+          "operation_index": 7,
+          "machine_id": 0,
+          "start_time": 904.0
+        },
+        {
+          "step": 71,
+          "job_id": 4,
+          "operation_index": 6,
+          "machine_id": 3,
+          "start_time": 923.0
+        },
+        {
+          "step": 72,
+          "job_id": 2,
+          "operation_index": 9,
+          "machine_id": 3,
+          "start_time": 943.0
+        },
+        {
+          "step": 73,
+          "job_id": 0,
+          "operation_index": 6,
+          "machine_id": 0,
+          "start_time": 947.0
+        },
+        {
+          "step": 74,
+          "job_id": 6,
+          "operation_index": 8,
+          "machine_id": 4,
+          "start_time": 953.0
+        },
+        {
+          "step": 75,
+          "job_id": 1,
+          "operation_index": 8,
+          "machine_id": 4,
+          "start_time": 966.0
+        },
+        {
+          "step": 76,
+          "job_id": 8,
+          "operation_index": 7,
+          "machine_id": 3,
+          "start_time": 985.0
+        },
+        {
+          "step": 77,
+          "job_id": 3,
+          "operation_index": 8,
+          "machine_id": 0,
+          "start_time": 998.0
+        },
+        {
+          "step": 78,
+          "job_id": 9,
+          "operation_index": 6,
+          "machine_id": 1,
+          "start_time": 1007.0
+        },
+        {
+          "step": 79,
+          "job_id": 0,
+          "operation_index": 7,
+          "machine_id": 1,
+          "start_time": 1016.0
+        },
+        {
+          "step": 80,
+          "job_id": 3,
+          "operation_index": 9,
+          "machine_id": 2,
+          "start_time": 1044.0
+        },
+        {
+          "step": 81,
+          "job_id": 4,
+          "operation_index": 7,
+          "machine_id": 1,
+          "start_time": 1058.0
+        },
+        {
+          "step": 82,
+          "job_id": 9,
+          "operation_index": 7,
+          "machine_id": 0,
+          "start_time": 1059.0
+        },
+        {
+          "step": 83,
+          "job_id": 7,
+          "operation_index": 7,
+          "machine_id": 4,
+          "start_time": 1080.0
+        },
+        {
+          "step": 84,
+          "job_id": 0,
+          "operation_index": 8,
+          "machine_id": 2,
+          "start_time": 1088.0
+        },
+        {
+          "step": 85,
+          "job_id": 2,
+          "operation_index": 10,
+          "machine_id": 2,
+          "start_time": 1102.0
+        },
+        {
+          "step": 86,
+          "job_id": 5,
+          "operation_index": 6,
+          "machine_id": 1,
+          "start_time": 1106.0
+        },
+        {
+          "step": 87,
+          "job_id": 3,
+          "operation_index": 10,
+          "machine_id": 3,
+          "start_time": 1107.0
+        },
+        {
+          "step": 88,
+          "job_id": 4,
+          "operation_index": 8,
+          "machine_id": 2,
+          "start_time": 1128.0
+        },
+        {
+          "step": 89,
+          "job_id": 6,
+          "operation_index": 9,
+          "machine_id": 0,
+          "start_time": 1140.0
+        },
+        {
+          "step": 90,
+          "job_id": 9,
+          "operation_index": 8,
+          "machine_id": 2,
+          "start_time": 1151.0
+        },
+        {
+          "step": 91,
+          "job_id": 1,
+          "operation_index": 9,
+          "machine_id": 2,
+          "start_time": 1151.0
+        },
+        {
+          "step": 92,
+          "job_id": 5,
+          "operation_index": 7,
+          "machine_id": 2,
+          "start_time": 1157.0
+        },
+        {
+          "step": 93,
+          "job_id": 7,
+          "operation_index": 8,
+          "machine_id": 1,
+          "start_time": 1181.0
+        },
+        {
+          "step": 94,
+          "job_id": 8,
+          "operation_index": 8,
+          "machine_id": 2,
+          "start_time": 1184.0
+        },
+        {
+          "step": 95,
+          "job_id": 0,
+          "operation_index": 9,
+          "machine_id": 4,
+          "start_time": 1190.0
+        },
+        {
+          "step": 96,
+          "job_id": 6,
+          "operation_index": 10,
+          "machine_id": 3,
+          "start_time": 1198.0
+        },
+        {
+          "step": 97,
+          "job_id": 3,
+          "operation_index": 11,
+          "machine_id": 2,
+          "start_time": 1201.0
+        },
+        {
+          "step": 98,
+          "job_id": 0,
+          "operation_index": 10,
+          "machine_id": 4,
+          "start_time": 1213.0
+        },
+        {
+          "step": 99,
+          "job_id": 7,
+          "operation_index": 9,
+          "machine_id": 1,
+          "start_time": 1229.0
+        },
+        {
+          "step": 100,
+          "job_id": 2,
+          "operation_index": 11,
+          "machine_id": 4,
+          "start_time": 1251.0
+        },
+        {
+          "step": 101,
+          "job_id": 6,
+          "operation_index": 11,
+          "machine_id": 0,
+          "start_time": 1263.0
+        },
+        {
+          "step": 102,
+          "job_id": 7,
+          "operation_index": 10,
+          "machine_id": 4,
+          "start_time": 1279.0
+        },
+        {
+          "step": 103,
+          "job_id": 0,
+          "operation_index": 11,
+          "machine_id": 2,
+          "start_time": 1279.0
+        },
+        {
+          "step": 104,
+          "job_id": 6,
+          "operation_index": 12,
+          "machine_id": 0,
+          "start_time": 1322.0
+        },
+        {
+          "step": 105,
+          "job_id": 2,
+          "operation_index": 12,
+          "machine_id": 0,
+          "start_time": 1332.0
+        },
+        {
+          "step": 106,
+          "job_id": 4,
+          "operation_index": 9,
+          "machine_id": 2,
+          "start_time": 1335.0
+        },
+        {
+          "step": 107,
+          "job_id": 9,
+          "operation_index": 9,
+          "machine_id": 1,
+          "start_time": 1367.0
+        },
+        {
+          "step": 108,
+          "job_id": 7,
+          "operation_index": 11,
+          "machine_id": 1,
+          "start_time": 1369.0
+        },
+        {
+          "step": 109,
+          "job_id": 1,
+          "operation_index": 10,
+          "machine_id": 3,
+          "start_time": 1387.0
+        },
+        {
+          "step": 110,
+          "job_id": 5,
+          "operation_index": 8,
+          "machine_id": 2,
+          "start_time": 1407.0
+        },
+        {
+          "step": 111,
+          "job_id": 6,
+          "operation_index": 13,
+          "machine_id": 3,
+          "start_time": 1420.0
+        },
+        {
+          "step": 112,
+          "job_id": 9,
+          "operation_index": 10,
+          "machine_id": 2,
+          "start_time": 1447.0
+        },
+        {
+          "step": 113,
+          "job_id": 2,
+          "operation_index": 13,
+          "machine_id": 0,
+          "start_time": 1455.0
+        },
+        {
+          "step": 114,
+          "job_id": 8,
+          "operation_index": 9,
+          "machine_id": 3,
+          "start_time": 1458.0
+        },
+        {
+          "step": 115,
+          "job_id": 1,
+          "operation_index": 11,
+          "machine_id": 3,
+          "start_time": 1477.0
+        },
+        {
+          "step": 116,
+          "job_id": 3,
+          "operation_index": 12,
+          "machine_id": 1,
+          "start_time": 1519.0
+        },
+        {
+          "step": 117,
+          "job_id": 7,
+          "operation_index": 12,
+          "machine_id": 0,
+          "start_time": 1522.0
+        },
+        {
+          "step": 118,
+          "job_id": 0,
+          "operation_index": 12,
+          "machine_id": 3,
+          "start_time": 1548.0
+        },
+        {
+          "step": 119,
+          "job_id": 2,
+          "operation_index": 14,
+          "machine_id": 0,
+          "start_time": 1550.0
+        },
+        {
+          "step": 120,
+          "job_id": 6,
+          "operation_index": 14,
+          "machine_id": 1,
+          "start_time": 1550.0
+        },
+        {
+          "step": 121,
+          "job_id": 3,
+          "operation_index": 13,
+          "machine_id": 0,
+          "start_time": 1556.0
+        },
+        {
+          "step": 122,
+          "job_id": 4,
+          "operation_index": 10,
+          "machine_id": 1,
+          "start_time": 1586.0
+        },
+        {
+          "step": 123,
+          "job_id": 7,
+          "operation_index": 13,
+          "machine_id": 0,
+          "start_time": 1586.0
+        },
+        {
+          "step": 124,
+          "job_id": 2,
+          "operation_index": 15,
+          "machine_id": 4,
+          "start_time": 1619.0
+        },
+        {
+          "step": 125,
+          "job_id": 8,
+          "operation_index": 10,
+          "machine_id": 4,
+          "start_time": 1625.0
+        },
+        {
+          "step": 126,
+          "job_id": 6,
+          "operation_index": 15,
+          "machine_id": 0,
+          "start_time": 1635.0
+        },
+        {
+          "step": 127,
+          "job_id": 1,
+          "operation_index": 12,
+          "machine_id": 1,
+          "start_time": 1646.0
+        },
+        {
+          "step": 128,
+          "job_id": 0,
+          "operation_index": 13,
+          "machine_id": 2,
+          "start_time": 1657.0
+        },
+        {
+          "step": 129,
+          "job_id": 2,
+          "operation_index": 16,
+          "machine_id": 1,
+          "start_time": 1678.0
+        },
+        {
+          "step": 130,
+          "job_id": 5,
+          "operation_index": 9,
+          "machine_id": 0,
+          "start_time": 1686.0
+        },
+        {
+          "step": 131,
+          "job_id": 8,
+          "operation_index": 11,
+          "machine_id": 1,
+          "start_time": 1713.0
+        },
+        {
+          "step": 132,
+          "job_id": 3,
+          "operation_index": 14,
+          "machine_id": 3,
+          "start_time": 1715.0
+        },
+        {
+          "step": 133,
+          "job_id": 9,
+          "operation_index": 11,
+          "machine_id": 1,
+          "start_time": 1728.0
+        },
+        {
+          "step": 134,
+          "job_id": 4,
+          "operation_index": 11,
+          "machine_id": 1,
+          "start_time": 1729.0
+        },
+        {
+          "step": 135,
+          "job_id": 3,
+          "operation_index": 15,
+          "machine_id": 1,
+          "start_time": 1746.0
+        },
+        {
+          "step": 136,
+          "job_id": 7,
+          "operation_index": 14,
+          "machine_id": 1,
+          "start_time": 1786.0
+        },
+        {
+          "step": 137,
+          "job_id": 0,
+          "operation_index": 14,
+          "machine_id": 0,
+          "start_time": 1790.0
+        },
+        {
+          "step": 138,
+          "job_id": 6,
+          "operation_index": 16,
+          "machine_id": 1,
+          "start_time": 1796.0
+        },
+        {
+          "step": 139,
+          "job_id": 1,
+          "operation_index": 13,
+          "machine_id": 4,
+          "start_time": 1807.0
+        },
+        {
+          "step": 140,
+          "job_id": 1,
+          "operation_index": 14,
+          "machine_id": 4,
+          "start_time": 1844.0
+        },
+        {
+          "step": 141,
+          "job_id": 2,
+          "operation_index": 17,
+          "machine_id": 4,
+          "start_time": 1875.0
+        },
+        {
+          "step": 142,
+          "job_id": 5,
+          "operation_index": 10,
+          "machine_id": 0,
+          "start_time": 1883.0
+        },
+        {
+          "step": 143,
+          "job_id": 1,
+          "operation_index": 15,
+          "machine_id": 1,
+          "start_time": 1912.0
+        },
+        {
+          "step": 144,
+          "job_id": 8,
+          "operation_index": 12,
+          "machine_id": 1,
+          "start_time": 1953.0
+        },
+        {
+          "step": 145,
+          "job_id": 2,
+          "operation_index": 18,
+          "machine_id": 0,
+          "start_time": 1973.0
+        },
+        {
+          "step": 146,
+          "job_id": 9,
+          "operation_index": 12,
+          "machine_id": 0,
+          "start_time": 1986.0
+        },
+        {
+          "step": 147,
+          "job_id": 5,
+          "operation_index": 11,
+          "machine_id": 2,
+          "start_time": 2044.0
+        },
+        {
+          "step": 148,
+          "job_id": 4,
+          "operation_index": 12,
+          "machine_id": 1,
+          "start_time": 2049.0
+        },
+        {
+          "step": 149,
+          "job_id": 5,
+          "operation_index": 12,
+          "machine_id": 3,
+          "start_time": 2060.0
+        },
+        {
+          "step": 150,
+          "job_id": 2,
+          "operation_index": 19,
+          "machine_id": 1,
+          "start_time": 2100.0
+        },
+        {
+          "step": 151,
+          "job_id": 3,
+          "operation_index": 16,
+          "machine_id": 4,
+          "start_time": 2131.0
+        },
+        {
+          "step": 152,
+          "job_id": 9,
+          "operation_index": 13,
+          "machine_id": 3,
+          "start_time": 2140.0
+        },
+        {
+          "step": 153,
+          "job_id": 5,
+          "operation_index": 13,
+          "machine_id": 0,
+          "start_time": 2146.0
+        },
+        {
+          "step": 154,
+          "job_id": 3,
+          "operation_index": 17,
+          "machine_id": 1,
+          "start_time": 2171.0
+        },
+        {
+          "step": 155,
+          "job_id": 5,
+          "operation_index": 14,
+          "machine_id": 4,
+          "start_time": 2182.0
+        },
+        {
+          "step": 156,
+          "job_id": 7,
+          "operation_index": 15,
+          "machine_id": 3,
+          "start_time": 2197.0
+        },
+        {
+          "step": 157,
+          "job_id": 9,
+          "operation_index": 14,
+          "machine_id": 0,
+          "start_time": 2226.0
+        },
+        {
+          "step": 158,
+          "job_id": 7,
+          "operation_index": 16,
+          "machine_id": 1,
+          "start_time": 2265.0
+        },
+        {
+          "step": 159,
+          "job_id": 1,
+          "operation_index": 16,
+          "machine_id": 3,
+          "start_time": 2277.0
+        },
+        {
+          "step": 160,
+          "job_id": 9,
+          "operation_index": 15,
+          "machine_id": 3,
+          "start_time": 2298.0
+        },
+        {
+          "step": 161,
+          "job_id": 8,
+          "operation_index": 13,
+          "machine_id": 2,
+          "start_time": 2320.0
+        },
+        {
+          "step": 162,
+          "job_id": 1,
+          "operation_index": 17,
+          "machine_id": 0,
+          "start_time": 2332.0
+        },
+        {
+          "step": 163,
+          "job_id": 1,
+          "operation_index": 18,
+          "machine_id": 4,
+          "start_time": 2370.0
+        },
+        {
+          "step": 164,
+          "job_id": 9,
+          "operation_index": 16,
+          "machine_id": 4,
+          "start_time": 2396.0
+        },
+        {
+          "step": 165,
+          "job_id": 8,
+          "operation_index": 14,
+          "machine_id": 4,
+          "start_time": 2397.0
+        },
+        {
+          "step": 166,
+          "job_id": 4,
+          "operation_index": 13,
+          "machine_id": 4,
+          "start_time": 2419.0
+        },
+        {
+          "step": 167,
+          "job_id": 1,
+          "operation_index": 19,
+          "machine_id": 1,
+          "start_time": 2419.0
+        },
+        {
+          "step": 168,
+          "job_id": 2,
+          "operation_index": 20,
+          "machine_id": 3,
+          "start_time": 2447.0
+        },
+        {
+          "step": 169,
+          "job_id": 2,
+          "operation_index": 21,
+          "machine_id": 3,
+          "start_time": 2465.0
+        },
+        {
+          "step": 170,
+          "job_id": 9,
+          "operation_index": 17,
+          "machine_id": 2,
+          "start_time": 2496.0
+        },
+        {
+          "step": 171,
+          "job_id": 2,
+          "operation_index": 22,
+          "machine_id": 0,
+          "start_time": 2500.0
+        },
+        {
+          "step": 172,
+          "job_id": 9,
+          "operation_index": 18,
+          "machine_id": 3,
+          "start_time": 2519.0
+        },
+        {
+          "step": 173,
+          "job_id": 7,
+          "operation_index": 17,
+          "machine_id": 3,
+          "start_time": 2527.0
+        },
+        {
+          "step": 174,
+          "job_id": 8,
+          "operation_index": 15,
+          "machine_id": 1,
+          "start_time": 2538.0
+        },
+        {
+          "step": 175,
+          "job_id": 4,
+          "operation_index": 14,
+          "machine_id": 1,
+          "start_time": 2583.0
+        },
+        {
+          "step": 176,
+          "job_id": 7,
+          "operation_index": 18,
+          "machine_id": 3,
+          "start_time": 2599.0
+        },
+        {
+          "step": 177,
+          "job_id": 8,
+          "operation_index": 16,
+          "machine_id": 0,
+          "start_time": 2614.0
+        },
+        {
+          "step": 178,
+          "job_id": 7,
+          "operation_index": 19,
+          "machine_id": 0,
+          "start_time": 2641.0
+        },
+        {
+          "step": 179,
+          "job_id": 4,
+          "operation_index": 15,
+          "machine_id": 3,
+          "start_time": 2642.0
+        },
+        {
+          "step": 180,
+          "job_id": 8,
+          "operation_index": 17,
+          "machine_id": 0,
+          "start_time": 2677.0
+        },
+        {
+          "step": 181,
+          "job_id": 4,
+          "operation_index": 16,
+          "machine_id": 3,
+          "start_time": 2701.0
+        },
+        {
+          "step": 182,
+          "job_id": 7,
+          "operation_index": 20,
+          "machine_id": 4,
+          "start_time": 2771.0
+        },
+        {
+          "step": 183,
+          "job_id": 4,
+          "operation_index": 17,
+          "machine_id": 1,
+          "start_time": 2798.0
+        },
+        {
+          "step": 184,
+          "job_id": 7,
+          "operation_index": 21,
+          "machine_id": 1,
+          "start_time": 2830.0
+        },
+        {
+          "step": 185,
+          "job_id": 4,
+          "operation_index": 18,
+          "machine_id": 1,
+          "start_time": 2867.0
+        },
+        {
+          "step": 186,
+          "job_id": 8,
+          "operation_index": 18,
+          "machine_id": 3,
+          "start_time": 2870.0
+        },
+        {
+          "step": 187,
+          "job_id": 8,
+          "operation_index": 19,
+          "machine_id": 2,
+          "start_time": 2886.0
+        },
+        {
+          "step": 188,
+          "job_id": 7,
+          "operation_index": 22,
+          "machine_id": 4,
+          "start_time": 2903.0
+        },
+        {
+          "step": 189,
+          "job_id": 8,
+          "operation_index": 20,
+          "machine_id": 2,
+          "start_time": 2920.0
+        },
+        {
+          "step": 190,
+          "job_id": 4,
+          "operation_index": 19,
+          "machine_id": 4,
+          "start_time": 2964.0
+        },
+        {
+          "step": 191,
+          "job_id": 7,
+          "operation_index": 23,
+          "machine_id": 2,
+          "start_time": 2971.0
+        },
+        {
+          "step": 192,
+          "job_id": 8,
+          "operation_index": 21,
+          "machine_id": 4,
+          "start_time": 3019.0
+        },
+        {
+          "step": 193,
+          "job_id": 7,
+          "operation_index": 24,
+          "machine_id": 3,
+          "start_time": 3040.0
+        },
+        {
+          "step": 194,
+          "job_id": 4,
+          "operation_index": 20,
+          "machine_id": 3,
+          "start_time": 3069.0
+        },
+        {
+          "step": 195,
+          "job_id": 8,
+          "operation_index": 22,
+          "machine_id": 0,
+          "start_time": 3156.0
+        }
+      ],
+      "episode_seconds": 28.230620861053467,
+      "timestamp": "2026-04-30T23:42:39.572388"
+    },
+    {
+      "filename": "la01",
+      "episode": 1,
+      "ga_makespan": 699.0,
+      "replay_makespan": 764.0,
+      "makespan_delta": 65.0,
+      "num_operations": 50,
+      "num_samples": 50,
+      "job_sequence": [
+        1,
+        5,
+        8,
+        9,
+        3,
+        0,
+        2,
+        6,
+        7,
+        4,
+        8,
+        1,
+        7,
+        5,
+        2,
+        9,
+        5,
+        4,
+        6,
+        3,
+        0,
+        7,
+        2,
+        1,
+        8,
+        3,
+        7,
+        5,
+        9,
+        0,
+        2,
+        4,
+        9,
+        7,
+        2,
+        6,
+        1,
+        5,
+        8,
+        9,
+        4,
+        1,
+        8,
+        3,
+        6,
+        4,
+        0,
+        3,
+        0,
+        6
+      ],
+      "machine_sequence": [
+        1,
+        2,
+        4,
+        5,
+        2,
+        2,
+        4,
+        4,
+        3,
+        1,
+        2,
+        4,
+        1,
+        3,
+        5,
+        4,
+        5,
+        4,
+        5,
+        1,
+        1,
+        2,
+        2,
+        5,
+        5,
+        5,
+        4,
+        1,
+        3,
+        5,
+        3,
+        3,
+        2,
+        5,
+        1,
+        2,
+        3,
+        4,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        5,
+        4,
+        4,
+        3,
+        1
+      ],
+      "schedule_details": [
+        {
+          "step": 0,
+          "job_id": 1,
+          "operation_index": 0,
+          "machine_id": 0,
+          "start_time": 0.0
+        },
+        {
+          "step": 1,
+          "job_id": 5,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 2,
+          "job_id": 8,
+          "operation_index": 0,
+          "machine_id": 3,
+          "start_time": 0.0
+        },
+        {
+          "step": 3,
+          "job_id": 9,
+          "operation_index": 0,
+          "machine_id": 4,
+          "start_time": 0.0
+        },
+        {
+          "step": 4,
+          "job_id": 3,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 5,
+          "job_id": 0,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 6,
+          "job_id": 2,
+          "operation_index": 0,
+          "machine_id": 3,
+          "start_time": 0.0
+        },
+        {
+          "step": 7,
+          "job_id": 6,
+          "operation_index": 0,
+          "machine_id": 3,
+          "start_time": 0.0
+        },
+        {
+          "step": 8,
+          "job_id": 7,
+          "operation_index": 0,
+          "machine_id": 2,
+          "start_time": 0.0
+        },
+        {
+          "step": 9,
+          "job_id": 4,
+          "operation_index": 0,
+          "machine_id": 0,
+          "start_time": 0.0
+        },
+        {
+          "step": 10,
+          "job_id": 8,
+          "operation_index": 1,
+          "machine_id": 1,
+          "start_time": 17.0
+        },
+        {
+          "step": 11,
+          "job_id": 1,
+          "operation_index": 1,
+          "machine_id": 3,
+          "start_time": 21.0
+        },
+        {
+          "step": 12,
+          "job_id": 7,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 38.0
+        },
+        {
+          "step": 13,
+          "job_id": 5,
+          "operation_index": 1,
+          "machine_id": 2,
+          "start_time": 54.0
+        },
+        {
+          "step": 14,
+          "job_id": 2,
+          "operation_index": 1,
+          "machine_id": 4,
+          "start_time": 56.0
+        },
+        {
+          "step": 15,
+          "job_id": 9,
+          "operation_index": 1,
+          "machine_id": 3,
+          "start_time": 77.0
+        },
+        {
+          "step": 16,
+          "job_id": 5,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 97.0
+        },
+        {
+          "step": 17,
+          "job_id": 4,
+          "operation_index": 1,
+          "machine_id": 3,
+          "start_time": 104.0
+        },
+        {
+          "step": 18,
+          "job_id": 6,
+          "operation_index": 1,
+          "machine_id": 4,
+          "start_time": 125.0
+        },
+        {
+          "step": 19,
+          "job_id": 3,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 131.0
+        },
+        {
+          "step": 20,
+          "job_id": 0,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 152.0
+        },
+        {
+          "step": 21,
+          "job_id": 7,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 164.0
+        },
+        {
+          "step": 22,
+          "job_id": 2,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 175.0
+        },
+        {
+          "step": 23,
+          "job_id": 1,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 177.0
+        },
+        {
+          "step": 24,
+          "job_id": 8,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 201.0
+        },
+        {
+          "step": 25,
+          "job_id": 3,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 219.0
+        },
+        {
+          "step": 26,
+          "job_id": 7,
+          "operation_index": 3,
+          "machine_id": 3,
+          "start_time": 242.0
+        },
+        {
+          "step": 27,
+          "job_id": 5,
+          "operation_index": 3,
+          "machine_id": 0,
+          "start_time": 254.0
+        },
+        {
+          "step": 28,
+          "job_id": 9,
+          "operation_index": 2,
+          "machine_id": 2,
+          "start_time": 256.0
+        },
+        {
+          "step": 29,
+          "job_id": 0,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 272.0
+        },
+        {
+          "step": 30,
+          "job_id": 2,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 284.0
+        },
+        {
+          "step": 31,
+          "job_id": 4,
+          "operation_index": 2,
+          "machine_id": 2,
+          "start_time": 290.0
+        },
+        {
+          "step": 32,
+          "job_id": 9,
+          "operation_index": 3,
+          "machine_id": 1,
+          "start_time": 299.0
+        },
+        {
+          "step": 33,
+          "job_id": 7,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 314.0
+        },
+        {
+          "step": 34,
+          "job_id": 2,
+          "operation_index": 4,
+          "machine_id": 0,
+          "start_time": 330.0
+        },
+        {
+          "step": 35,
+          "job_id": 6,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 331.0
+        },
+        {
+          "step": 36,
+          "job_id": 1,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 347.0
+        },
+        {
+          "step": 37,
+          "job_id": 5,
+          "operation_index": 4,
+          "machine_id": 3,
+          "start_time": 364.0
+        },
+        {
+          "step": 38,
+          "job_id": 8,
+          "operation_index": 3,
+          "machine_id": 0,
+          "start_time": 372.0
+        },
+        {
+          "step": 39,
+          "job_id": 9,
+          "operation_index": 4,
+          "machine_id": 0,
+          "start_time": 374.0
+        },
+        {
+          "step": 40,
+          "job_id": 4,
+          "operation_index": 3,
+          "machine_id": 1,
+          "start_time": 394.0
+        },
+        {
+          "step": 41,
+          "job_id": 1,
+          "operation_index": 4,
+          "machine_id": 1,
+          "start_time": 420.0
+        },
+        {
+          "step": 42,
+          "job_id": 8,
+          "operation_index": 4,
+          "machine_id": 2,
+          "start_time": 420.0
+        },
+        {
+          "step": 43,
+          "job_id": 3,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 451.0
+        },
+        {
+          "step": 44,
+          "job_id": 6,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 461.0
+        },
+        {
+          "step": 45,
+          "job_id": 4,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 480.0
+        },
+        {
+          "step": 46,
+          "job_id": 0,
+          "operation_index": 3,
+          "machine_id": 3,
+          "start_time": 546.0
+        },
+        {
+          "step": 47,
+          "job_id": 3,
+          "operation_index": 4,
+          "machine_id": 3,
+          "start_time": 584.0
+        },
+        {
+          "step": 48,
+          "job_id": 0,
+          "operation_index": 4,
+          "machine_id": 2,
+          "start_time": 601.0
+        },
+        {
+          "step": 49,
+          "job_id": 6,
+          "operation_index": 4,
+          "machine_id": 0,
+          "start_time": 671.0
+        }
+      ],
+      "episode_seconds": 3.1187164783477783,
+      "timestamp": "2026-04-30T23:42:42.697677"
+    },
+    {
+      "filename": "la01",
+      "episode": 1,
+      "ga_makespan": 642.0,
+      "replay_makespan": 644.0,
+      "makespan_delta": 2.0,
+      "num_operations": 50,
+      "num_samples": 50,
+      "job_sequence": [
+        6,
+        5,
+        0,
+        2,
+        7,
+        3,
+        1,
+        8,
+        4,
+        9,
+        7,
+        2,
+        5,
+        1,
+        6,
+        0,
+        4,
+        5,
+        9,
+        7,
+        3,
+        4,
+        8,
+        2,
+        6,
+        0,
+        1,
+        4,
+        3,
+        5,
+        2,
+        7,
+        9,
+        4,
+        3,
+        7,
+        0,
+        8,
+        2,
+        9,
+        6,
+        8,
+        1,
+        3,
+        1,
+        8,
+        0,
+        9,
+        5,
+        6
+      ],
+      "machine_sequence": [
+        4,
+        2,
+        2,
+        5,
+        3,
+        4,
+        3,
+        4,
+        1,
+        5,
+        1,
+        2,
+        3,
+        4,
+        3,
+        1,
+        5,
+        2,
+        4,
+        2,
+        1,
+        3,
+        4,
+        1,
+        2,
+        3,
+        2,
+        1,
+        5,
+        2,
+        3,
+        1,
+        1,
+        5,
+        4,
+        2,
+        4,
+        5,
+        1,
+        5,
+        4,
+        1,
+        3,
+        5,
+        2,
+        3,
+        3,
+        5,
+        4,
+        1
+      ],
+      "schedule_details": [
+        {
+          "step": 0,
+          "job_id": 6,
+          "operation_index": 0,
+          "machine_id": 3,
+          "start_time": 0.0
+        },
+        {
+          "step": 1,
+          "job_id": 5,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 2,
+          "job_id": 0,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 3,
+          "job_id": 2,
+          "operation_index": 0,
+          "machine_id": 4,
+          "start_time": 0.0
+        },
+        {
+          "step": 4,
+          "job_id": 7,
+          "operation_index": 0,
+          "machine_id": 2,
+          "start_time": 0.0
+        },
+        {
+          "step": 5,
+          "job_id": 3,
+          "operation_index": 0,
+          "machine_id": 3,
+          "start_time": 0.0
+        },
+        {
+          "step": 6,
+          "job_id": 1,
+          "operation_index": 0,
+          "machine_id": 2,
+          "start_time": 0.0
+        },
+        {
+          "step": 7,
+          "job_id": 8,
+          "operation_index": 0,
+          "machine_id": 3,
+          "start_time": 0.0
+        },
+        {
+          "step": 8,
+          "job_id": 4,
+          "operation_index": 0,
+          "machine_id": 0,
+          "start_time": 0.0
+        },
+        {
+          "step": 9,
+          "job_id": 9,
+          "operation_index": 0,
+          "machine_id": 4,
+          "start_time": 0.0
+        },
+        {
+          "step": 10,
+          "job_id": 7,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 38.0
+        },
+        {
+          "step": 11,
+          "job_id": 2,
+          "operation_index": 1,
+          "machine_id": 1,
+          "start_time": 39.0
+        },
+        {
+          "step": 12,
+          "job_id": 5,
+          "operation_index": 1,
+          "machine_id": 2,
+          "start_time": 54.0
+        },
+        {
+          "step": 13,
+          "job_id": 1,
+          "operation_index": 1,
+          "machine_id": 3,
+          "start_time": 59.0
+        },
+        {
+          "step": 14,
+          "job_id": 6,
+          "operation_index": 1,
+          "machine_id": 2,
+          "start_time": 69.0
+        },
+        {
+          "step": 15,
+          "job_id": 0,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 75.0
+        },
+        {
+          "step": 16,
+          "job_id": 4,
+          "operation_index": 1,
+          "machine_id": 4,
+          "start_time": 83.0
+        },
+        {
+          "step": 17,
+          "job_id": 5,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 102.0
+        },
+        {
+          "step": 18,
+          "job_id": 9,
+          "operation_index": 1,
+          "machine_id": 3,
+          "start_time": 116.0
+        },
+        {
+          "step": 19,
+          "job_id": 7,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 143.0
+        },
+        {
+          "step": 20,
+          "job_id": 3,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 146.0
+        },
+        {
+          "step": 21,
+          "job_id": 4,
+          "operation_index": 2,
+          "machine_id": 2,
+          "start_time": 150.0
+        },
+        {
+          "step": 22,
+          "job_id": 8,
+          "operation_index": 1,
+          "machine_id": 3,
+          "start_time": 163.0
+        },
+        {
+          "step": 23,
+          "job_id": 2,
+          "operation_index": 2,
+          "machine_id": 0,
+          "start_time": 173.0
+        },
+        {
+          "step": 24,
+          "job_id": 6,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 179.0
+        },
+        {
+          "step": 25,
+          "job_id": 0,
+          "operation_index": 2,
+          "machine_id": 2,
+          "start_time": 196.0
+        },
+        {
+          "step": 26,
+          "job_id": 1,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 215.0
+        },
+        {
+          "step": 27,
+          "job_id": 4,
+          "operation_index": 3,
+          "machine_id": 0,
+          "start_time": 243.0
+        },
+        {
+          "step": 28,
+          "job_id": 3,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 251.0
+        },
+        {
+          "step": 29,
+          "job_id": 5,
+          "operation_index": 3,
+          "machine_id": 1,
+          "start_time": 252.0
+        },
+        {
+          "step": 30,
+          "job_id": 2,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 293.0
+        },
+        {
+          "step": 31,
+          "job_id": 7,
+          "operation_index": 3,
+          "machine_id": 0,
+          "start_time": 293.0
+        },
+        {
+          "step": 32,
+          "job_id": 9,
+          "operation_index": 2,
+          "machine_id": 0,
+          "start_time": 294.0
+        },
+        {
+          "step": 33,
+          "job_id": 4,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 312.0
+        },
+        {
+          "step": 34,
+          "job_id": 3,
+          "operation_index": 3,
+          "machine_id": 3,
+          "start_time": 330.0
+        },
+        {
+          "step": 35,
+          "job_id": 7,
+          "operation_index": 4,
+          "machine_id": 1,
+          "start_time": 336.0
+        },
+        {
+          "step": 36,
+          "job_id": 0,
+          "operation_index": 3,
+          "machine_id": 3,
+          "start_time": 338.0
+        },
+        {
+          "step": 37,
+          "job_id": 8,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 343.0
+        },
+        {
+          "step": 38,
+          "job_id": 2,
+          "operation_index": 4,
+          "machine_id": 0,
+          "start_time": 369.0
+        },
+        {
+          "step": 39,
+          "job_id": 9,
+          "operation_index": 3,
+          "machine_id": 4,
+          "start_time": 379.0
+        },
+        {
+          "step": 40,
+          "job_id": 6,
+          "operation_index": 3,
+          "machine_id": 3,
+          "start_time": 380.0
+        },
+        {
+          "step": 41,
+          "job_id": 8,
+          "operation_index": 3,
+          "machine_id": 0,
+          "start_time": 392.0
+        },
+        {
+          "step": 42,
+          "job_id": 1,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 396.0
+        },
+        {
+          "step": 43,
+          "job_id": 3,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 409.0
+        },
+        {
+          "step": 44,
+          "job_id": 1,
+          "operation_index": 4,
+          "machine_id": 1,
+          "start_time": 422.0
+        },
+        {
+          "step": 45,
+          "job_id": 8,
+          "operation_index": 4,
+          "machine_id": 2,
+          "start_time": 436.0
+        },
+        {
+          "step": 46,
+          "job_id": 0,
+          "operation_index": 4,
+          "machine_id": 2,
+          "start_time": 464.0
+        },
+        {
+          "step": 47,
+          "job_id": 9,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 467.0
+        },
+        {
+          "step": 48,
+          "job_id": 5,
+          "operation_index": 4,
+          "machine_id": 3,
+          "start_time": 488.0
+        },
+        {
+          "step": 49,
+          "job_id": 6,
+          "operation_index": 4,
+          "machine_id": 0,
+          "start_time": 551.0
+        }
+      ],
+      "episode_seconds": 3.2176215648651123,
+      "timestamp": "2026-04-30T23:42:45.921359"
+    },
+    {
+      "filename": "la01",
+      "episode": 1,
+      "ga_makespan": 652.0,
+      "replay_makespan": 742.0,
+      "makespan_delta": 90.0,
+      "num_operations": 50,
+      "num_samples": 50,
+      "job_sequence": [
+        5,
+        9,
+        1,
+        6,
+        0,
+        3,
+        4,
+        8,
+        2,
+        7,
+        1,
+        0,
+        5,
+        2,
+        6,
+        9,
+        4,
+        7,
+        1,
+        5,
+        3,
+        1,
+        8,
+        0,
+        6,
+        8,
+        2,
+        5,
+        4,
+        1,
+        9,
+        7,
+        6,
+        5,
+        0,
+        3,
+        8,
+        9,
+        2,
+        7,
+        4,
+        0,
+        4,
+        8,
+        6,
+        3,
+        2,
+        7,
+        3,
+        9
+      ],
+      "machine_sequence": [
+        2,
+        3,
+        5,
+        1,
+        4,
+        2,
+        5,
+        2,
+        4,
+        1,
+        4,
+        4,
+        3,
+        5,
+        1,
+        4,
+        1,
+        1,
+        3,
+        3,
+        1,
+        5,
+        2,
+        5,
+        2,
+        5,
+        1,
+        3,
+        5,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        5,
+        1,
+        2,
+        1,
+        1,
+        3,
+        3,
+        5,
+        4,
+        4,
+        3,
+        5,
+        5,
+        4,
+        1
+      ],
+      "schedule_details": [
+        {
+          "step": 0,
+          "job_id": 5,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 1,
+          "job_id": 9,
+          "operation_index": 0,
+          "machine_id": 2,
+          "start_time": 0.0
+        },
+        {
+          "step": 2,
+          "job_id": 1,
+          "operation_index": 0,
+          "machine_id": 4,
+          "start_time": 0.0
+        },
+        {
+          "step": 3,
+          "job_id": 6,
+          "operation_index": 0,
+          "machine_id": 0,
+          "start_time": 0.0
+        },
+        {
+          "step": 4,
+          "job_id": 0,
+          "operation_index": 0,
+          "machine_id": 3,
+          "start_time": 0.0
+        },
+        {
+          "step": 5,
+          "job_id": 3,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 6,
+          "job_id": 4,
+          "operation_index": 0,
+          "machine_id": 4,
+          "start_time": 0.0
+        },
+        {
+          "step": 7,
+          "job_id": 8,
+          "operation_index": 0,
+          "machine_id": 1,
+          "start_time": 0.0
+        },
+        {
+          "step": 8,
+          "job_id": 2,
+          "operation_index": 0,
+          "machine_id": 3,
+          "start_time": 0.0
+        },
+        {
+          "step": 9,
+          "job_id": 7,
+          "operation_index": 0,
+          "machine_id": 0,
+          "start_time": 0.0
+        },
+        {
+          "step": 10,
+          "job_id": 1,
+          "operation_index": 1,
+          "machine_id": 3,
+          "start_time": 21.0
+        },
+        {
+          "step": 11,
+          "job_id": 0,
+          "operation_index": 1,
+          "machine_id": 3,
+          "start_time": 21.0
+        },
+        {
+          "step": 12,
+          "job_id": 5,
+          "operation_index": 1,
+          "machine_id": 2,
+          "start_time": 54.0
+        },
+        {
+          "step": 13,
+          "job_id": 2,
+          "operation_index": 1,
+          "machine_id": 4,
+          "start_time": 60.0
+        },
+        {
+          "step": 14,
+          "job_id": 6,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 69.0
+        },
+        {
+          "step": 15,
+          "job_id": 9,
+          "operation_index": 1,
+          "machine_id": 3,
+          "start_time": 77.0
+        },
+        {
+          "step": 16,
+          "job_id": 4,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 104.0
+        },
+        {
+          "step": 17,
+          "job_id": 7,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 107.0
+        },
+        {
+          "step": 18,
+          "job_id": 1,
+          "operation_index": 2,
+          "machine_id": 2,
+          "start_time": 112.0
+        },
+        {
+          "step": 19,
+          "job_id": 5,
+          "operation_index": 2,
+          "machine_id": 2,
+          "start_time": 120.0
+        },
+        {
+          "step": 20,
+          "job_id": 3,
+          "operation_index": 1,
+          "machine_id": 0,
+          "start_time": 131.0
+        },
+        {
+          "step": 21,
+          "job_id": 1,
+          "operation_index": 3,
+          "machine_id": 4,
+          "start_time": 136.0
+        },
+        {
+          "step": 22,
+          "job_id": 8,
+          "operation_index": 1,
+          "machine_id": 1,
+          "start_time": 148.0
+        },
+        {
+          "step": 23,
+          "job_id": 0,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 165.0
+        },
+        {
+          "step": 24,
+          "job_id": 6,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 184.0
+        },
+        {
+          "step": 25,
+          "job_id": 8,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 197.0
+        },
+        {
+          "step": 26,
+          "job_id": 2,
+          "operation_index": 2,
+          "machine_id": 0,
+          "start_time": 202.0
+        },
+        {
+          "step": 27,
+          "job_id": 5,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 215.0
+        },
+        {
+          "step": 28,
+          "job_id": 4,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 218.0
+        },
+        {
+          "step": 29,
+          "job_id": 1,
+          "operation_index": 4,
+          "machine_id": 1,
+          "start_time": 228.0
+        },
+        {
+          "step": 30,
+          "job_id": 9,
+          "operation_index": 2,
+          "machine_id": 2,
+          "start_time": 244.0
+        },
+        {
+          "step": 31,
+          "job_id": 7,
+          "operation_index": 2,
+          "machine_id": 1,
+          "start_time": 278.0
+        },
+        {
+          "step": 32,
+          "job_id": 6,
+          "operation_index": 3,
+          "machine_id": 1,
+          "start_time": 284.0
+        },
+        {
+          "step": 33,
+          "job_id": 5,
+          "operation_index": 4,
+          "machine_id": 2,
+          "start_time": 307.0
+        },
+        {
+          "step": 34,
+          "job_id": 0,
+          "operation_index": 3,
+          "machine_id": 0,
+          "start_time": 323.0
+        },
+        {
+          "step": 35,
+          "job_id": 3,
+          "operation_index": 2,
+          "machine_id": 4,
+          "start_time": 333.0
+        },
+        {
+          "step": 36,
+          "job_id": 8,
+          "operation_index": 3,
+          "machine_id": 0,
+          "start_time": 348.0
+        },
+        {
+          "step": 37,
+          "job_id": 9,
+          "operation_index": 3,
+          "machine_id": 1,
+          "start_time": 350.0
+        },
+        {
+          "step": 38,
+          "job_id": 2,
+          "operation_index": 3,
+          "machine_id": 0,
+          "start_time": 375.0
+        },
+        {
+          "step": 39,
+          "job_id": 7,
+          "operation_index": 3,
+          "machine_id": 0,
+          "start_time": 396.0
+        },
+        {
+          "step": 40,
+          "job_id": 4,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 412.0
+        },
+        {
+          "step": 41,
+          "job_id": 0,
+          "operation_index": 4,
+          "machine_id": 2,
+          "start_time": 430.0
+        },
+        {
+          "step": 42,
+          "job_id": 4,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 431.0
+        },
+        {
+          "step": 43,
+          "job_id": 8,
+          "operation_index": 4,
+          "machine_id": 3,
+          "start_time": 474.0
+        },
+        {
+          "step": 44,
+          "job_id": 6,
+          "operation_index": 4,
+          "machine_id": 3,
+          "start_time": 483.0
+        },
+        {
+          "step": 45,
+          "job_id": 3,
+          "operation_index": 3,
+          "machine_id": 2,
+          "start_time": 491.0
+        },
+        {
+          "step": 46,
+          "job_id": 2,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 505.0
+        },
+        {
+          "step": 47,
+          "job_id": 7,
+          "operation_index": 4,
+          "machine_id": 4,
+          "start_time": 529.0
+        },
+        {
+          "step": 48,
+          "job_id": 3,
+          "operation_index": 4,
+          "machine_id": 3,
+          "start_time": 557.0
+        },
+        {
+          "step": 49,
+          "job_id": 9,
+          "operation_index": 4,
+          "machine_id": 0,
+          "start_time": 558.0
+        }
+      ],
+      "episode_seconds": 3.200361490249634,
+      "timestamp": "2026-04-30T23:42:49.130030"
+    }
+  ]
+}

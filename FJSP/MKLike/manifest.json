@@ -1,0 +1,27 @@
+{
+  "mk_dir": "FJSP/Brandimarte",
+  "output_dir": "FJSP/MKLike",
+  "num_instances": 80,
+  "seed": 42,
+  "reference_files": [
+    "mk01.fjs",
+    "mk02.fjs",
+    "mk03.fjs",
+    "mk04.fjs",
+    "mk05.fjs",
+    "mk06.fjs",
+    "mk07.fjs",
+    "mk08.fjs",
+    "mk09.fjs",
+    "mk10.fjs"
+  ],
+  "distribution": {
+    "job_num_min": 10,
+    "job_num_max": 20,
+    "machine_num_min": 4,
+    "machine_num_max": 15,
+    "ops_per_job_mean": 9.12258064516129,
+    "options_per_op_mean": 2.5275813295615275,
+    "proc_time_mean": 8.991046446558478
+  }
+}

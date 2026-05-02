@@ -4,11 +4,16 @@ Collects (state, action) pairs from GA-optimal schedules
 """
 import os
 import sys
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '..', 'GA'))
+from pathlib import Path
+DATA_DIR = Path(__file__).parent
+IL_DIR = DATA_DIR.parent
+PROJECT_DIR = IL_DIR.parent
+sys.path.insert(0, IL_DIR.as_posix())
+sys.path.insert(0, (PROJECT_DIR / 'GA').as_posix())
 
 import numpy as np
 import json
+import time
 from datetime import datetime
 from typing import List, Tuple, Dict, Optional
 
@@ -88,7 +93,7 @@ class GAExpert:
         self.best_machine_time = None
         self.best_makespan = float('inf')
     
-    def solve(self) -> Tuple[np.ndarray, np.ndarray, np.ndarray, float]:
+    def solve(self, save_viz: bool = True) -> Tuple[np.ndarray, np.ndarray, np.ndarray, float]:
         """Run GA to get optimal schedule.
         
         Executes the Genetic Algorithm optimization process to find the best
@@ -116,7 +121,8 @@ class GAExpert:
             self.weight,
             self.step,
             self.exchange_ratio,
-            schedule_pkl_path="temp/ga_schedule.pkl"  # Temporary path for pkl
+            schedule_pkl_path=None,  # 采集阶段不生成临时甘特图pkl
+            save_viz=save_viz
         )
         
         self.best_job = job
@@ -181,7 +187,8 @@ class GAExpert:
 def replay_ga_schedule(parm_mk: List, parm_fj: List, batch_sizes: List[int], 
                        priority: List[int], job_sequence: np.ndarray, 
                        machine_sequence: np.ndarray, extractor: StateFeatureExtractor, 
-                       save_full_state: bool = False) -> Tuple[List, Dict]:
+                       save_full_state: bool = False,
+                       perturbation_prob: float = 0.0) -> Tuple[List, Dict]:
     """Replay GA schedule step by step and collect (state, action) pairs.
     
     Simulates the execution of a GA-optimized schedule in the FJSP environment
@@ -240,48 +247,73 @@ def replay_ga_schedule(parm_mk: List, parm_fj: List, batch_sizes: List[int],
     lenth = parm_mk[5]
     rember = [sum(machines[:i]) for i in range(len(machines))]
     
-    job_op_counter = {}
+    # Track which operations have been scheduled (for priority-based selection)
+    scheduled_ops = set()  # Set of (job_id, op_idx) tuples
+    
     step = 0
     done = False
     
-    while not done and step < len(job_sequence):
+    def _to_action3(a):
+        """兼容(valid_action)4元组与(action)3元组，统一转为3元组。"""
+        return tuple(a[:3]) if isinstance(a, (list, tuple)) and len(a) >= 3 else a
+    
+    while not done:
         valid_actions = env.get_valid_actions()
+        
+        # If no valid actions, advance time until some operations become eligible.
+        # env.step() has similar internal logic, but we need to handle it here
+        # since we check valid_actions before calling step().
+        while not valid_actions and env.scheduled_count < env.total_operations:
+            ready_times = [t for t in env.job_ready_time if t > env.current_time]
+            if not ready_times:
+                break
+            env.current_time = min(ready_times)
+            env._update_eligible_operations()
+            valid_actions = env.get_valid_actions()
+        
         if not valid_actions:
             break
         
-        # Get the action from GA schedule
-        job_id = int(job_sequence[step])
+        # Priority-based action selection from GA schedule:
+        # Scan job_sequence in order and pick the first operation that is
+        # currently eligible (in valid_actions) and not yet scheduled.
+        action = None
+        for candidate_job_id in job_sequence:
+            candidate_job_id = int(candidate_job_id)
+            candidate_op_idx = env.job_progress[candidate_job_id]
+            
+            # Skip if this operation is already scheduled
+            if (candidate_job_id, candidate_op_idx) in scheduled_ops:
+                continue
+            
+            # Get the machine from GA solution
+            global_op_idx = rember[candidate_job_id] + candidate_op_idx
+            if global_op_idx >= len(machine_sequence):
+                continue
+            candidate_machine_id = int(machine_sequence[global_op_idx]) - 1
+            
+            candidate_action = (candidate_job_id, candidate_op_idx, candidate_machine_id)
+            
+            # Check if this action is valid in current state
+            if any(_to_action3(va) == candidate_action for va in valid_actions):
+                action = candidate_action
+                break
         
-        if job_id not in job_op_counter:
-            job_op_counter[job_id] = 0
-        op_idx = job_op_counter[job_id]
+        # Fallback: if no GA action is eligible, pick the first valid action
+        if action is None:
+            action = _to_action3(valid_actions[0])
         
-        # Get machine from GA solution
-        global_op_idx = rember[job_id] + op_idx
+        # 数据增强：以一定概率随机选择非最优动作，增加数据多样性
+        if perturbation_prob > 0.0 and len(valid_actions) > 1:
+            import random
+            if random.random() < perturbation_prob:
+                # 随机选择一个不同的valid action
+                other_actions = [_to_action3(a) for a in valid_actions if _to_action3(a) != action]
+                if other_actions:
+                    action = random.choice(other_actions)
         
-        # Safety check: ensure global_op_idx is within bounds
-        if global_op_idx >= len(machine_sequence):
-            print(f"Warning: global_op_idx {global_op_idx} out of bounds for machine_sequence length {len(machine_sequence)}")
-            print(f"  job_id={job_id}, op_idx={op_idx}, rember[{job_id}]={rember[job_id]}")
-            print(f"  step={step}, job_sequence length={len(job_sequence)}")
-            # Use a valid action instead - will be handled below
-            machine_id = None  # Mark as invalid
-        else:
-            machine_id = int(machine_sequence[global_op_idx]) - 1  # Convert to 0-based
-        
-        action = (job_id, op_idx, machine_id)
-        
-        # Verify action is valid (including bounds check)
-        if machine_id is None or action not in valid_actions:
-            # If GA's action is not valid in current state, use a valid action
-            # This can happen due to timing constraints
-            # Find a valid action for the same job if possible
-            valid_actions_for_job = [a for a in valid_actions if a[0] == job_id]
-            if valid_actions_for_job:
-                action = valid_actions_for_job[0]
-            else:
-                # Pick any valid action
-                action = valid_actions[0]
+        job_id, op_idx, machine_id = action
+        scheduled_ops.add((job_id, op_idx))
         
         # Extract features and record
         features = extractor.extract(state)
@@ -295,7 +327,6 @@ def replay_ga_schedule(parm_mk: List, parm_fj: List, batch_sizes: List[int],
             # Save only features and action (backward compatible)
             data.append((features, action))
         
-        job_id, op_idx, machine_id = action
         job_seq.append(int(job_id))
         machine_seq.append(int(machine_id) + 1)
         schedule_details.append({
@@ -305,8 +336,6 @@ def replay_ga_schedule(parm_mk: List, parm_fj: List, batch_sizes: List[int],
             'machine_id': int(machine_id),
             'start_time': float(env.current_time)
         })
-        
-        # Note: job_op_counter is already updated at the beginning of the loop
         
         state, _, done, info = env.step(action)
         step += 1
@@ -323,8 +352,10 @@ def replay_ga_schedule(parm_mk: List, parm_fj: List, batch_sizes: List[int],
 
 
 def collect_from_file(filepath: str, num_episodes: int = 1, 
-                      ga_iterations: int = 30, ga_pop_size: int = 30,
-                      save_full_state: bool = False) -> Tuple[List, List[Dict]]:
+                      ga_iterations: Optional[int] = None, ga_pop_size: Optional[int] = None,
+                      save_full_state: bool = False,
+                      quality_filter_percentile: Optional[float] = None,
+                      perturbation_prob: Optional[float] = None) -> Tuple[List, List[Dict]]:
     """Collect data from single file using GA as expert.
     
     Parses an FJSP instance file, runs GA optimization multiple times,
@@ -340,6 +371,11 @@ def collect_from_file(filepath: str, num_episodes: int = 1,
         ga_pop_size (int, optional): GA population size. Defaults to 30.
         save_full_state (bool, optional): If True, save full state information
             for GNN training. Defaults to False.
+        quality_filter_percentile (float, optional): Only keep episodes with
+            makespan in the bottom N percentile (lower is better). 
+            100.0 means no filtering. Defaults to 100.0.
+        perturbation_prob (float, optional): Probability of randomly selecting
+            a non-optimal action to increase data diversity. Defaults to 0.0.
     
     Returns:
         Tuple[List, List[Dict]]: A tuple containing:
@@ -359,70 +395,107 @@ def collect_from_file(filepath: str, num_episodes: int = 1,
                 - 'schedule_details' (List[Dict]): Detailed schedule information
                 - 'timestamp' (str): ISO format timestamp of collection
     """
+    # 从配置读取可选参数，消除硬编码
+    if ga_iterations is None:
+        ga_iterations = config.GA_ITERATIONS
+    if ga_pop_size is None:
+        ga_pop_size = config.GA_POP_SIZE
+    if quality_filter_percentile is None:
+        quality_filter_percentile = config.COLLECTION_QUALITY_FILTER_PERCENTILE
+    if perturbation_prob is None:
+        perturbation_prob = config.COLLECTION_PERTURBATION_PROB
+
     parm_mk, parm_fj, batch_sizes, priority = parse_fjs_file(filepath)
     extractor = StateFeatureExtractor()
     
-    data = []
+    all_episode_data = []
+    all_makespans = []
     results = []
     filename = os.path.basename(filepath).replace('.fjs', '')
     
     print(f"\nProcessing {filename}...")
     
+    # 第一阶段：收集所有episode数据
     for episode in range(num_episodes):
+        episode_start_time = time.time()
         # Create GA expert with appropriate parameters based on problem size
         job_num = parm_fj[0]
         machine_num = parm_fj[1]
         total_ops = sum(parm_mk[2])
         
         # Adjust GA parameters based on problem size
-        if total_ops <= 50:
-            iterations = min(ga_iterations, 20)
-            pop_size = min(ga_pop_size, 20)
-        elif total_ops <= 100:
+        if total_ops <= config.GA_SMALL_INSTANCE_THRESHOLD:
+            iterations = min(ga_iterations, config.GA_SMALL_INSTANCE_MAX_ITER)
+            pop_size = min(ga_pop_size, config.GA_SMALL_INSTANCE_MAX_POP)
+        elif total_ops <= config.GA_MEDIUM_INSTANCE_THRESHOLD:
             iterations = ga_iterations
             pop_size = ga_pop_size
         else:
-            iterations = max(ga_iterations, 50)
-            pop_size = max(ga_pop_size, 50)
+            iterations = max(ga_iterations, config.GA_LARGE_INSTANCE_MIN_ITER)
+            pop_size = max(ga_pop_size, config.GA_LARGE_INSTANCE_MIN_POP)
         
-        # Use single subpopulation for faster execution during data collection
         expert = GAExpert(
             parm_mk, parm_fj, batch_sizes, priority,
             iterations=iterations,
             pop_size=pop_size,
-            crossover_prob=0.9,
-            mutation_prob=0.4,
-            subpopulations=1,  # Use single subpopulation for speed
-            exchange_iterations=0  # No exchange needed with single subpopulation
+            crossover_prob=config.GA_CROSSOVER_PROB,
+            mutation_prob=config.GA_MUTATION_PROB,
+            subpopulations=config.GA_COLLECTION_SUBPOPULATIONS,
+            exchange_iterations=config.GA_COLLECTION_EXCHANGE_ITERATIONS
         )
         
-        # Run GA to get optimal schedule
-        job_seq, machine_seq, machine_time_seq, makespan = expert.solve()
+        # Run GA to get optimal schedule (disable viz during data collection)
+        job_seq, machine_seq, machine_time_seq, makespan = expert.solve(save_viz=False)
         
         # Replay the schedule to collect (state, action) pairs
         episode_data, episode_result = replay_ga_schedule(
             parm_mk, parm_fj, batch_sizes, priority,
             job_seq, machine_seq, extractor,
-            save_full_state=save_full_state
+            save_full_state=save_full_state,
+            perturbation_prob=perturbation_prob
         )
         
-        data.extend(episode_data)
+        all_episode_data.append(episode_data)
+        all_makespans.append(episode_result['makespan'])
         
         result = {
             'filename': filename,
             'episode': episode + 1,
             'ga_makespan': float(makespan),
             'replay_makespan': episode_result['makespan'],
+            'makespan_delta': float(episode_result['makespan'] - makespan),
             'num_operations': episode_result['num_operations'],
             'num_samples': len(episode_data),
             'job_sequence': episode_result['job_sequence'],
             'machine_sequence': episode_result['machine_sequence'],
             'schedule_details': episode_result['schedule_details'],
+            'episode_seconds': float(time.time() - episode_start_time),
             'timestamp': datetime.now().isoformat()
         }
         results.append(result)
         
-        print(f"  Episode {episode+1}: GA={makespan:.1f}, Replay={episode_result['makespan']:.1f}, Samples={len(episode_data)}")
+        print(
+            f"  Episode {episode+1}: GA={makespan:.1f}, Replay={episode_result['makespan']:.1f}, "
+            f"Delta={episode_result['makespan'] - makespan:+.1f}, Samples={len(episode_data)}, "
+            f"Time={result['episode_seconds']:.1f}s"
+        )
+    
+    # 第二阶段：质量过滤
+    if quality_filter_percentile < 100.0 and len(all_makespans) > 0:
+        threshold = np.percentile(all_makespans, quality_filter_percentile)
+        print(f"  Quality filter: keeping episodes with makespan <= {threshold:.1f} (bottom {quality_filter_percentile}%)")
+        
+        data = []
+        kept_count = 0
+        for episode_data, makespan in zip(all_episode_data, all_makespans):
+            if makespan <= threshold:
+                data.extend(episode_data)
+                kept_count += 1
+        print(f"  Kept {kept_count}/{num_episodes} episodes, total samples: {len(data)}")
+    else:
+        data = []
+        for episode_data in all_episode_data:
+            data.extend(episode_data)
     
     return data, results
 
@@ -440,12 +513,28 @@ def main() -> None:
     print("="*70)
     print("Collecting Expert Data using GA")
     print("="*70)
+
+    # 运行目录：统一保存到当前脚本目录下 result/{timestamp}
+    script_dir = DATA_DIR.as_posix()
+    output_root = f"{script_dir}/result"
+    output_dir = output_root
+    if config.COLLECTION_USE_TIMESTAMP_SUBDIR:
+        run_id = datetime.now().strftime(config.COLLECTION_TIMESTAMP_FORMAT)
+        output_dir = f"{output_root}/{run_id}"
+    os.makedirs(output_dir, exist_ok=True)
+    print(f"Output directory: {output_dir}")
     
     all_data = []
     all_results = []
     stats = {}
+    min_samples_required = max(0, int(config.MIN_SAMPLES_REQUIRED))
+    save_interval = max(0, int(config.SAVE_INTERVAL))
+    next_checkpoint_at = save_interval if save_interval > 0 else None
+    stop_early = False
     
     for source_name, source_path in config.TRAIN_SOURCES.items():
+        if stop_early:
+            break
         if not os.path.exists(source_path):
             print(f"\nSkipping {source_name}: not found")
             continue
@@ -458,26 +547,52 @@ def main() -> None:
         files = [f for f in os.listdir(source_path) if f.endswith('.fjs')]
         print(f"Found {len(files)} files")
         
-        # Limit files per source for efficiency
-        files = files[:15]  # Process up to 15 files per source
+        # 根据配置限制文件数量（0表示全部）
+        max_files = config.MAX_FILES_PER_SOURCE
+        if max_files > 0:
+            files = files[:max_files]
         
         source_data = []
         source_results = []
         
         for filename in files:
-            filepath = os.path.join(source_path, filename)
+            filepath = f"{source_path}/{filename}"
             
             try:
-                # Use fewer episodes per file since GA is slower but higher quality
+                # 从config读取GA参数
                 file_data, file_results = collect_from_file(
                     filepath, 
-                    num_episodes=2,  # 2 GA runs per file
-                    ga_iterations=30,
-                    ga_pop_size=30
+                    num_episodes=config.NUM_EPISODES,
+                    ga_iterations=config.GA_ITERATIONS,
+                    ga_pop_size=config.GA_POP_SIZE,
+                    save_full_state=True,
+                    quality_filter_percentile=config.COLLECTION_QUALITY_FILTER_PERCENTILE,
+                    perturbation_prob=config.COLLECTION_PERTURBATION_PROB
                 )
                 source_data.extend(file_data)
                 source_results.extend(file_results)
                 print(f"  Total: {len(file_data)} samples")
+
+                # 按样本数量间隔保存checkpoint（save_interval > 0时启用）
+                if next_checkpoint_at is not None:
+                    while len(all_data) + len(source_data) >= next_checkpoint_at:
+                        checkpoint_path = f"{output_dir}/expert_data_checkpoint.pkl"
+                        save_pickle(all_data + source_data, checkpoint_path)
+                        print(
+                            f"  [Checkpoint] Reached {next_checkpoint_at} samples, "
+                            f"saved to expert_data_checkpoint.pkl"
+                        )
+                        next_checkpoint_at += save_interval
+
+                # 达到最小样本要求后提前结束整个采集流程
+                current_total = len(all_data) + len(source_data)
+                if min_samples_required > 0 and current_total >= min_samples_required:
+                    print(
+                        f"  Reached min_samples_required={min_samples_required} "
+                        f"(current={current_total}), stop collecting early."
+                    )
+                    stop_early = True
+                    break
             except Exception as e:
                 print(f"  Error: {e}")
                 import traceback
@@ -495,41 +610,86 @@ def main() -> None:
                 'avg_ga_makespan': float(avg_makespan),
                 'avg_replay_makespan': float(np.mean([r['replay_makespan'] for r in source_results]))
             }
+        
+        # 中间保存：每处理完一个数据源就保存一次（兼容原逻辑）
+        if all_data:
+            checkpoint_path = f"{output_dir}/expert_data_checkpoint.pkl"
+            save_pickle(all_data, checkpoint_path)
+            print(f"  [Checkpoint] Saved {len(all_data)} samples to expert_data_checkpoint.pkl")
+
+    if min_samples_required > 0 and len(all_data) < min_samples_required:
+        print(
+            f"Warning: min_samples_required={min_samples_required} not reached, "
+            f"collected={len(all_data)}."
+        )
     
     # Save data
     print(f"\n{'='*70}")
     print("Saving collected data...")
     print(f"{'='*70}")
     
-    save_pickle(all_data, os.path.join(config.TRAIN_DATA_DIR, 'expert_data.pkl'))
+    data_path = f"{output_dir}/expert_data.pkl"
+    save_pickle(all_data, data_path)
     
     # Save JSON results
-    json_path = os.path.join(config.TRAIN_DATA_DIR, 'expert_results.json')
+    json_path = f"{output_dir}/expert_results.json"
     with open(json_path, 'w') as f:
         json.dump({
             'expert_type': 'GA',
             'stats': stats,
             'total_samples': len(all_data),
             'total_episodes': len(all_results),
-            'results': all_results[:50]  # Save first 50 for reference
+            'results': all_results[:config.COLLECTION_RESULTS_LIMIT]
         }, f, indent=2)
     print(f"Results saved to {json_path}")
+
+    # 保存配置快照，保障复现
+    if config.COLLECTION_SAVE_CONFIG_SNAPSHOT:
+        snapshot_path = f"{output_dir}/config_snapshot.json"
+        with open(snapshot_path, 'w', encoding='utf-8') as f:
+            json.dump(config.to_dict(), f, indent=2, ensure_ascii=False)
+        print(f"Config snapshot saved to {snapshot_path}")
+
+    # 保存最新一次采集目录指针，便于训练自动发现最新数据
+    latest_run_path = f"{output_root}/latest_collection_dir.txt"
+    with open(latest_run_path, 'w', encoding='utf-8') as f:
+        f.write(output_dir)
     
-    # Visualization
-    visualize_collection_stats(stats)
+    # 删除中间检查点
+    checkpoint_path = f"{output_dir}/expert_data_checkpoint.pkl"
+    if os.path.exists(checkpoint_path):
+        os.remove(checkpoint_path)
+        print("Removed checkpoint file")
+    
+    # Visualization (save into current run directory)
+    visualize_collection_stats(stats, output_dir)
     
     print(f"\n{'='*70}")
     print(f"Data collection complete!")
     print(f"Total samples: {len(all_data)} from {len(all_results)} GA runs")
+    if all_results:
+        ga_vals = [r['ga_makespan'] for r in all_results]
+        replay_vals = [r['replay_makespan'] for r in all_results]
+        deltas = [r['makespan_delta'] for r in all_results]
+        durations = [r['episode_seconds'] for r in all_results]
+        print(
+            f"GA mean={np.mean(ga_vals):.2f}, Replay mean={np.mean(replay_vals):.2f}, "
+            f"Delta mean={np.mean(deltas):+.2f}, Delta p95={np.percentile(deltas,95):+.2f}"
+        )
+        print(
+            f"Episode time mean={np.mean(durations):.2f}s, max={np.max(durations):.2f}s, "
+            f"min={np.min(durations):.2f}s"
+        )
+    print(f"Artifacts saved to: {output_dir}")
     print(f"{'='*70}")
 
 
-def visualize_collection_stats(stats: Dict[str, Dict]) -> None:
+def visualize_collection_stats(stats: Dict[str, Dict], output_dir: str) -> None:
     """Visualize data collection statistics.
     
     Creates a 2x2 subplot visualization showing samples per source,
     GA runs per source, average makespan, and files processed per source.
-    Saves the visualization to the configured visualization directory.
+    Saves the visualization to current collection run directory.
     
     Args:
         stats (Dict[str, Dict]): Statistics dictionary where keys are source names
@@ -539,12 +699,14 @@ def visualize_collection_stats(stats: Dict[str, Dict]) -> None:
             - 'samples' (int): Number of samples collected
             - 'avg_ga_makespan' (float): Average GA makespan
             - 'avg_replay_makespan' (float): Average replay makespan
+        output_dir (str): Current timestamp run directory for this collection.
     
     Returns:
         None
     """
     try:
         import matplotlib.pyplot as plt
+        os.makedirs(output_dir, exist_ok=True)
         
         fig, axes = plt.subplots(2, 2, figsize=(14, 10))
         
@@ -579,8 +741,10 @@ def visualize_collection_stats(stats: Dict[str, Dict]) -> None:
         axes[1, 1].tick_params(axis='x', rotation=45)
         
         plt.tight_layout()
-        plt.savefig(os.path.join(config.VIZ_DATA_DIR, 'collection_stats.png'))
-        print(f"Visualization saved to {config.VIZ_DATA_DIR}/collection_stats.png")
+        plot_name = getattr(config, 'COLLECTION_STATS_FILENAME', 'collection_stats.png')
+        plot_path = f"{output_dir}/{plot_name}"
+        plt.savefig(plot_path)
+        print(f"Visualization saved to {plot_path}")
     except Exception as e:
         print(f"Visualization error: {e}")
 

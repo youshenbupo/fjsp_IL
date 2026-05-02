@@ -14,8 +14,12 @@ import torch.nn.functional as F
 from typing import Dict, List, Tuple, Optional
 import numpy as np
 
-from IL.core.graph_builder import FJSPGraphBuilder, HeterogeneousGNN
-from IL.core.pointer_network import BilinearPointer
+try:
+    from IL.core.graph_builder import FJSPGraphBuilder, HeterogeneousGNN
+    from IL.core.pointer_network import BilinearPointer, PointerNetwork
+except ImportError:
+    from core.graph_builder import FJSPGraphBuilder, HeterogeneousGNN
+    from core.pointer_network import BilinearPointer, PointerNetwork
 
 
 class UnifiedFJSPModel(nn.Module):
@@ -56,6 +60,7 @@ class UnifiedFJSPModel(nn.Module):
                  gnn_hidden_dim: int = 64,
                  gnn_output_dim: int = 64,
                  gnn_layers: int = 3,
+                 gnn_residual_type: int = 0,
                  pointer_type: str = 'bilinear',
                  dropout: float = 0.1):
         """
@@ -67,12 +72,15 @@ class UnifiedFJSPModel(nn.Module):
             gnn_hidden_dim (int): GNN隐藏层维度。默认为64。
             gnn_output_dim (int): GNN输出维度。默认为64。
             gnn_layers (int): GNN层数。默认为3。
+            gnn_residual_type (int): GNN残差类型。0=普通残差, 1=注意力残差。
             pointer_type (str): Pointer类型 ('bilinear' or 'attention')。默认为'bilinear'。
             dropout (float): Dropout概率。默认为0.1。
         """
         super().__init__()
         
         self.gnn_output_dim = gnn_output_dim
+        self.gnn_residual_type = int(gnn_residual_type)
+        self.pointer_type = pointer_type
         self.dropout = nn.Dropout(dropout)
         
         # ===== 改进2: GNN状态编码 =====
@@ -82,7 +90,8 @@ class UnifiedFJSPModel(nn.Module):
             machine_feature_dim=machine_feature_dim,
             hidden_dim=gnn_hidden_dim,
             output_dim=gnn_output_dim,
-            num_layers=gnn_layers
+            num_layers=gnn_layers,
+            residual_type=self.gnn_residual_type
         )
         
         # 上下文编码器
@@ -98,9 +107,15 @@ class UnifiedFJSPModel(nn.Module):
             self.op_pointer = BilinearPointer(gnn_output_dim)
             self.machine_pointer = BilinearPointer(gnn_output_dim)
         else:
-            # 可以添加其他pointer类型
-            self.op_pointer = BilinearPointer(gnn_output_dim)
-            self.machine_pointer = BilinearPointer(gnn_output_dim)
+            self.op_pointer = PointerNetwork(hidden_dim=gnn_output_dim, num_heads=4, dropout=dropout)
+            self.machine_pointer = PointerNetwork(hidden_dim=gnn_output_dim, num_heads=4, dropout=dropout)
+
+        # 工序-机器耦合融合（用于工序打分前注入机器侧信息）
+        self.op_machine_fusion = nn.Sequential(
+            nn.Linear(gnn_output_dim * 2, gnn_output_dim),
+            nn.ReLU(),
+            self.dropout
+        )
         
         # 机器选择编码器
         self.op_to_machine = nn.Sequential(
@@ -109,12 +124,14 @@ class UnifiedFJSPModel(nn.Module):
             self.dropout
         )
         
-        # Value Head (用于RL训练)
+        # Graph Pooling Critic
+        self.op_critic_attn = nn.Linear(gnn_output_dim, 1)
+        self.machine_critic_attn = nn.Linear(gnn_output_dim, 1)
         self.value_head = nn.Sequential(
-            nn.Linear(gnn_output_dim, gnn_output_dim // 2),
+            nn.Linear(gnn_output_dim * 3, gnn_output_dim),
             nn.ReLU(),
             self.dropout,
-            nn.Linear(gnn_output_dim // 2, 1)
+            nn.Linear(gnn_output_dim, 1)
         )
         
         # 可选：传统输出头（用于BC训练）
@@ -136,6 +153,54 @@ class UnifiedFJSPModel(nn.Module):
                 nn.init.xavier_uniform_(m.weight)
                 if m.bias is not None:
                     nn.init.zeros_(m.bias)
+
+    def _build_graph_tensors(self, env_state: dict, parm_mk: list, device: torch.device) -> Dict:
+        """构建并迁移图张量到目标设备。"""
+        graph_data = self.graph_builder.build_from_env(env_state, parm_mk)
+        for key in ['op_features', 'machine_features', 'edge_index_precedence',
+                    'edge_index_machine_compat', 'edge_index_conflict', 'node_types']:
+            if key in graph_data and isinstance(graph_data[key], torch.Tensor):
+                graph_data[key] = graph_data[key].to(device)
+        return graph_data
+
+    def _compute_value(self, context: torch.Tensor,
+                       op_embeddings: torch.Tensor,
+                       machine_embeddings: torch.Tensor) -> torch.Tensor:
+        """Graph Pooling Critic：节点注意力池化 + 上下文融合估计V(s)。"""
+        if op_embeddings.shape[0] > 0:
+            op_scores = self.op_critic_attn(op_embeddings).squeeze(-1)
+            op_weights = F.softmax(op_scores, dim=0)
+            op_pool = torch.sum(op_weights.unsqueeze(-1) * op_embeddings, dim=0)
+        else:
+            op_pool = torch.zeros_like(context)
+
+        if machine_embeddings.shape[0] > 0:
+            machine_scores = self.machine_critic_attn(machine_embeddings).squeeze(-1)
+            machine_weights = F.softmax(machine_scores, dim=0)
+            machine_pool = torch.sum(machine_weights.unsqueeze(-1) * machine_embeddings, dim=0)
+        else:
+            machine_pool = torch.zeros_like(context)
+
+        critic_input = torch.cat([context, op_pool, machine_pool], dim=-1)
+        return self.value_head(critic_input)
+
+    def _couple_eligible_op_embeddings(self, eligible_ops: List[int],
+                                       op_embeddings: torch.Tensor,
+                                       machine_embeddings: torch.Tensor,
+                                       parm_mk: list,
+                                       device: torch.device) -> torch.Tensor:
+        """双指针耦合：在工序打分前注入可选机器摘要。"""
+        coupled_features = []
+        for op_idx in eligible_ops:
+            op_feature = op_embeddings[op_idx]
+            machine_ids = self._get_eligible_machines(op_idx, parm_mk)
+            if len(machine_ids) > 0:
+                machine_summary = torch.mean(machine_embeddings[machine_ids], dim=0)
+            else:
+                machine_summary = torch.zeros_like(op_feature, device=device)
+            fused_feature = self.op_machine_fusion(torch.cat([op_feature, machine_summary], dim=-1))
+            coupled_features.append(fused_feature)
+        return torch.stack(coupled_features, dim=0)
     
     def forward(self, state_dict: Dict, 
                 mode: str = 'pointer') -> Tuple:
@@ -160,13 +225,7 @@ class UnifiedFJSPModel(nn.Module):
         device = next(self.parameters()).device
         
         # ===== 构建图并编码 =====
-        graph_data = self.graph_builder.build_from_env(env_state, parm_mk)
-        
-        # 移动数据到设备
-        for key in ['op_features', 'machine_features', 'edge_index_precedence',
-                    'edge_index_machine_compat', 'edge_index_conflict', 'node_types']:
-            if key in graph_data and isinstance(graph_data[key], torch.Tensor):
-                graph_data[key] = graph_data[key].to(device)
+        graph_data = self._build_graph_tensors(env_state, parm_mk, device)
         
         # GNN编码
         global_feature = self.gnn(graph_data)
@@ -178,8 +237,8 @@ class UnifiedFJSPModel(nn.Module):
         context = self.context_encoder(context)
         context = self.dropout(context)
         
-        # 计算value
-        value = self.value_head(context)
+        # 计算value（Graph Pooling Critic）
+        value = self._compute_value(context, op_embeddings, machine_embeddings)
         
         if mode == 'pointer':
             # ===== Pointer Network模式（改进3）=====
@@ -223,8 +282,10 @@ class UnifiedFJSPModel(nn.Module):
                    torch.tensor([], device=device),
                    {'error': 'no_eligible_ops', 'eligible_ops': [], 'eligible_machines': []})
         
-        # 获取可选工序嵌入
-        eligible_op_emb = op_embeddings[eligible_ops]
+        # 获取可选工序嵌入（注入机器侧摘要，进行耦合打分）
+        eligible_op_emb = self._couple_eligible_op_embeddings(
+            eligible_ops, op_embeddings, machine_embeddings, parm_mk, device
+        )
         
         # Pointer选择工序
         op_mask = torch.ones(len(eligible_ops), device=device)
@@ -236,9 +297,18 @@ class UnifiedFJSPModel(nn.Module):
                    torch.tensor([], device=device),
                    {'error': 'empty_op_logits', 'eligible_ops': eligible_ops, 'eligible_machines': []})
         
-        # 获取选中工序的可选机器
+        # 获取选中工序的可选机器（优先使用环境当前可执行动作中的机器集合）
         selected_op_idx = eligible_ops[op_logits.argmax().item()]
-        eligible_machines = self._get_eligible_machines(selected_op_idx, parm_mk)
+        eligible_machines = []
+        job_id, local_op_idx = self._op_idx_to_job_op(selected_op_idx, parm_mk)
+        for item in env_state.get('eligible_ops', []):
+            if not isinstance(item, (list, tuple)) or len(item) < 3:
+                continue
+            j, o, m = int(item[0]), int(item[1]), int(item[2])
+            if j == job_id and o == local_op_idx:
+                eligible_machines.append(m)
+        if len(eligible_machines) == 0:
+            eligible_machines = self._get_eligible_machines(selected_op_idx, parm_mk)
         
         if len(eligible_machines) == 0:
             return (op_logits,
@@ -327,8 +397,16 @@ class UnifiedFJSPModel(nn.Module):
             selected_op_idx = eligible_ops[op_idx_in_eligible]
             job_id, op_idx = self._op_idx_to_job_op(selected_op_idx, state_dict['parm_mk'])
             
-            # 选择机器
-            eligible_machines = info['eligible_machines']
+            # 选择机器：基于“本次选中的工序”动态提取可选机器，避免复用argmax工序上下文
+            eligible_machines = []
+            for item in state_dict['env_state'].get('eligible_ops', []):
+                if not isinstance(item, (list, tuple)) or len(item) < 3:
+                    continue
+                j, o, m = int(item[0]), int(item[1]), int(item[2])
+                if j == job_id and o == op_idx:
+                    eligible_machines.append(m)
+            if len(eligible_machines) == 0:
+                eligible_machines = self._get_eligible_machines(selected_op_idx, state_dict['parm_mk'])
             if len(eligible_machines) == 0:
                 return job_id, op_idx, 0
             
@@ -344,6 +422,95 @@ class UnifiedFJSPModel(nn.Module):
             machine_id = eligible_machines[machine_idx_in_eligible]
             
             return job_id, op_idx, machine_id
+    
+    def compute_log_prob(self, state_dict: Dict, action: Tuple[int, int, int]) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """
+        计算给定动作的对数概率，用于PPO策略梯度。
+        
+        注意：机器分支log_prob必须基于“动作对应工序”的上下文来计算，
+        不能复用forward()中基于argmax工序生成的machine_logits。
+        
+        Args:
+            state_dict (Dict): 状态字典，包含：
+                - 'env_state' (dict): 环境状态。
+                - 'parm_mk' (list): FJSP参数。
+            action (Tuple[int, int, int]): 动作元组 (job_id, op_idx, machine_id)。
+        
+        Returns:
+            Tuple[torch.Tensor, torch.Tensor, torch.Tensor]: 包含：
+                - op_log_prob (torch.Tensor): 工序选择的log概率，标量。
+                - machine_log_prob (torch.Tensor): 机器选择的log概率，标量。
+                - value (torch.Tensor): 状态价值估计，形状为 (1,)。
+        """
+        env_state = state_dict['env_state']
+        parm_mk = state_dict['parm_mk']
+        job_id, op_idx, machine_id = action
+        machines_per_job = parm_mk[2]
+
+        # 设备
+        device = next(self.parameters()).device
+
+        # 构图与编码（与forward保持一致）
+        graph_data = self._build_graph_tensors(env_state, parm_mk, device)
+
+        global_feature = self.gnn(graph_data)
+        op_embeddings, machine_embeddings = self.gnn.get_node_embeddings(graph_data)
+        global_stats = self._extract_global_stats(env_state).to(device)
+        context = torch.cat([global_feature, global_stats], dim=-1)
+        context = self.context_encoder(context)
+        context = self.dropout(context)
+        value = self._compute_value(context, op_embeddings, machine_embeddings)
+
+        # 计算工序log_prob
+        eligible_ops = self._get_eligible_op_indices(env_state, parm_mk)
+        if len(eligible_ops) == 0:
+            return (torch.tensor(-1e8, device=device),
+                    torch.tensor(-1e8, device=device),
+                    value)
+
+        eligible_op_emb = self._couple_eligible_op_embeddings(
+            eligible_ops, op_embeddings, machine_embeddings, parm_mk, device
+        )
+        op_mask = torch.ones(len(eligible_ops), device=device)
+        op_logits = self.op_pointer(context, eligible_op_emb, op_mask)
+        if len(op_logits) == 0:
+            return (torch.tensor(-1e8, device=device),
+                    torch.tensor(-1e8, device=device),
+                    value)
+
+        global_op_idx = sum(machines_per_job[:job_id]) + op_idx
+        if global_op_idx not in eligible_ops:
+            return (torch.tensor(-1e8, device=device),
+                    torch.tensor(-1e8, device=device),
+                    value)
+        op_target = eligible_ops.index(global_op_idx)
+        op_log_prob = F.log_softmax(op_logits, dim=0)[op_target]
+
+        # 计算机器log_prob（基于动作对应工序重建机器上下文）
+        eligible_machines = []
+        for item in env_state.get('eligible_ops', []):
+            if not isinstance(item, (list, tuple)) or len(item) < 3:
+                continue
+            j, o, m = int(item[0]), int(item[1]), int(item[2])
+            if j == job_id and o == op_idx:
+                eligible_machines.append(m)
+        if len(eligible_machines) == 0:
+            eligible_machines = self._get_eligible_machines(global_op_idx, parm_mk)
+        if len(eligible_machines) == 0 or machine_id not in eligible_machines:
+            return (op_log_prob, torch.tensor(-1e8, device=device), value)
+
+        eligible_machine_emb = machine_embeddings[eligible_machines]
+        selected_op_feature = op_embeddings[global_op_idx]
+        machine_context = context + self.op_to_machine(selected_op_feature)
+        machine_mask = torch.ones(len(eligible_machines), device=device)
+        machine_logits = self.machine_pointer(machine_context, eligible_machine_emb, machine_mask)
+        if len(machine_logits) == 0:
+            return (op_log_prob, torch.tensor(-1e8, device=device), value)
+
+        machine_target = eligible_machines.index(machine_id)
+        machine_log_prob = F.log_softmax(machine_logits, dim=0)[machine_target]
+
+        return op_log_prob, machine_log_prob, value
     
     def get_action_probabilities(self, state_dict: Dict) -> Dict:
         """
@@ -387,23 +554,42 @@ class UnifiedFJSPModel(nn.Module):
         Returns:
             List[int]: 可选工序的全局索引列表。
         """
+        # 优先使用环境中“当前时刻真实可执行”的动作集合，避免把未就绪工序当成可选工序
+        # 该问题会导致策略输出非法动作，进而触发环境提前终止。
+        env_eligible = env_state.get('eligible_ops', [])
+        if isinstance(env_eligible, list) and len(env_eligible) > 0:
+            machines_per_job = parm_mk[2]
+            op_offsets = [0]
+            for n in machines_per_job:
+                op_offsets.append(op_offsets[-1] + n)
+
+            eligible_ops = set()
+            for item in env_eligible:
+                if not isinstance(item, (list, tuple)) or len(item) < 2:
+                    continue
+                job_id, local_op_idx = int(item[0]), int(item[1])
+                if 0 <= job_id < len(machines_per_job) and 0 <= local_op_idx < machines_per_job[job_id]:
+                    eligible_ops.add(op_offsets[job_id] + local_op_idx)
+            if len(eligible_ops) > 0:
+                return sorted(eligible_ops)
+
+        # 回退逻辑：若状态中无 eligible_ops，则按工件进度推断“理论可选工序”
         machines_per_job = parm_mk[2]
         job_num = env_state['job_num']
         job_progress = env_state['job_progress']
-        
+
         eligible_ops = []
         op_idx = 0
-        
+
         for job_id in range(job_num):
             num_ops = machines_per_job[job_id]
             current_op = job_progress[job_id]
-            
+
             if current_op < num_ops:
-                # 该工件还有待加工工序
                 eligible_ops.append(op_idx + current_op)
-            
+
             op_idx += num_ops
-        
+
         return eligible_ops
     
     def _get_eligible_machines(self, op_idx: int, parm_mk: list) -> List[int]:
@@ -531,6 +717,35 @@ class UnifiedFJSPModel(nn.Module):
         
         return op_logits, machine_logits
 
+    def extract_state_embedding(self, state_dict: Dict) -> torch.Tensor:
+        """提取用于探索的新颖性状态嵌入（基于GNN编码）。"""
+        env_state = state_dict['env_state']
+        parm_mk = state_dict['parm_mk']
+        device = next(self.parameters()).device
+
+        with torch.no_grad():
+            graph_data = self._build_graph_tensors(env_state, parm_mk, device)
+            global_feature = self.gnn(graph_data)
+            op_embeddings, machine_embeddings = self.gnn.get_node_embeddings(graph_data)
+            global_stats = self._extract_global_stats(env_state).to(device)
+
+            context = torch.cat([global_feature, global_stats], dim=-1)
+            context = self.context_encoder(context)
+
+            if op_embeddings.shape[0] > 0:
+                op_pool = op_embeddings.mean(dim=0)
+            else:
+                op_pool = torch.zeros_like(context)
+
+            if machine_embeddings.shape[0] > 0:
+                machine_pool = machine_embeddings.mean(dim=0)
+            else:
+                machine_pool = torch.zeros_like(context)
+
+            emb = torch.cat([context, op_pool, machine_pool], dim=-1)
+            emb = F.normalize(emb, p=2, dim=0)
+        return emb
+
 
 def create_unified_model(device='cpu', **kwargs):
     """
@@ -568,6 +783,8 @@ def save_unified_model(model, filepath, epoch=None, metrics=None, optimizer_stat
         'model_state_dict': model.state_dict(),
         'model_config': {
             'gnn_output_dim': model.gnn_output_dim,
+            'gnn_residual_type': int(getattr(model, 'gnn_residual_type', 0)),
+            'pointer_type': model.pointer_type,
             'max_jobs': model.max_jobs,
             'max_machines': model.max_machines,
         }
@@ -602,7 +819,9 @@ def load_unified_model(filepath, device='cpu', optimizer=None):
     config = checkpoint['model_config']
     
     model = UnifiedFJSPModel(
-        gnn_output_dim=config.get('gnn_output_dim', 64)
+        gnn_output_dim=config.get('gnn_output_dim', 64),
+        gnn_residual_type=config.get('gnn_residual_type', 0),
+        pointer_type=config.get('pointer_type', 'bilinear')
     )
     model.load_state_dict(checkpoint['model_state_dict'])
     model = model.to(device)

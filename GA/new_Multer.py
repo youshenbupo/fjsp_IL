@@ -7,6 +7,7 @@ import pickle
 # ==== 强制后端与字体（必须在 import pyplot 之前）====
 import os
 from datetime import datetime
+from typing import Optional
 
 # 无显示环境更稳：强制非交互后端
 os.environ.setdefault("MPLBACKEND", "Agg")
@@ -968,7 +969,8 @@ def ga(
         weight,
         step,
         exchange_ratio,
-        schedule_pkl_path: str = "result/pkl/ga_schedule_info.pkl",
+        schedule_pkl_path: Optional[str] = "result/pkl/ga_schedule_info.pkl",
+        save_viz: bool = True,
 ):
     exchange_iterations = parm_ga[5]
     num_subpopulations = parm_ga[4]
@@ -1058,22 +1060,24 @@ def ga(
 
     if best_global_individual:
         print(f"全局最优个体的完工时间：{best_global_completion_time}")
-        text_draw(best_global_individual[0], best_global_individual[1], best_global_individual[2], parm_fj, parm_mk,
-                  batch_sizes, step, priority)
-        draw(best_global_individual[0], best_global_individual[1], best_global_individual[2], parm_fj, parm_mk,
-             batch_sizes, best_global_completion_time)
+        
+        if save_viz:
+            text_draw(best_global_individual[0], best_global_individual[1], best_global_individual[2], parm_fj, parm_mk,
+                      batch_sizes, step, priority)
+            draw(best_global_individual[0], best_global_individual[1], best_global_individual[2], parm_fj, parm_mk,
+                 batch_sizes, best_global_completion_time)
 
-        plt.figure(figsize=(30, 10))
-        for i, completion_times in enumerate(all_subpopulations_completion_times):
-            plt.plot(range(1, len(completion_times) + 1), completion_times, label=f"subgroup {i + 1}")
-        plt.xlabel("Number of iterations")
-        plt.ylabel("Completion time")
-        plt.title("An iterative graph of changes for each subgroup")
-        plt.legend()
-        plt.grid(True)
-        curve_path = f'./images/curve/iter_image_{best_global_completion_time}.png'
-        savefig_no_overwrite(curve_path)
-        plt.show()
+            plt.figure(figsize=(30, 10))
+            for i, completion_times in enumerate(all_subpopulations_completion_times):
+                plt.plot(range(1, len(completion_times) + 1), completion_times, label=f"subgroup {i + 1}")
+            plt.xlabel("Number of iterations")
+            plt.ylabel("Completion time")
+            plt.title("An iterative graph of changes for each subgroup")
+            plt.legend()
+            plt.grid(True)
+            curve_path = f'./images/curve/iter_image_{best_global_completion_time}.png'
+            savefig_no_overwrite(curve_path)
+            plt.show()
 
     if best_global_individual:
         print("最优个体的完工时间：")
@@ -1082,77 +1086,72 @@ def ga(
                       batch_sizes)[6]
         for i, time in enumerate(best_job_completion_times):
             print(f"工件 {i + 1} 的完工时间: {time}")
-            # 判断哪些工件未能完成
-            # incomplete_jobs = [i + 1 for i, time in enumerate(best_job_completion_times) if time > 604800]
-            # if incomplete_jobs:
-            #     print(f"未能完成的工件编号: {', '.join(map(str, incomplete_jobs))}")
-            # else:
-            #     print("所有工件都已完成")
 
-        # ======= 【修改】连续生成两张 SVG 甘特图并保存 =======
-        print("\n正在生成目标风格 SVG 甘特图...")
+        if save_viz:
+            # ======= 【修改】连续生成两张 SVG 甘特图并保存 =======
+            print("\n正在生成目标风格 SVG 甘特图...")
 
-        # 1. 重算一遍获取详细调度数据
-        C_finish_svg, list_M_svg, list_S_svg, list_W_svg, _, _, _ = calculate(
-            best_global_individual[0],
-            best_global_individual[1],
-            best_global_individual[2],
-            parm_fj, parm_mk, batch_sizes
-        )
+            # 1. 重算一遍获取详细调度数据
+            C_finish_svg, list_M_svg, list_S_svg, list_W_svg, _, _, _ = calculate(
+                best_global_individual[0],
+                best_global_individual[1],
+                best_global_individual[2],
+                parm_fj, parm_mk, batch_sizes
+            )
 
-        # 2. 构造 SVG 绘图所需数据结构
-        svg_ops = []
-        job_seq = best_global_individual[0]
+            # 2. 构造 SVG 绘图所需数据结构
+            svg_ops = []
+            job_seq = best_global_individual[0]
 
-        for i in range(len(job_seq)):
-            job_idx = int(job_seq[i])  # 0-based job index
-            job_id_real = job_idx + 1  # 1-based job id for display
+            for i in range(len(job_seq)):
+                job_idx = int(job_seq[i])  # 0-based job index
+                job_id_real = job_idx + 1  # 1-based job id for display
 
-            machine_id = list_M_svg[i]  # calculate 返回的已经是 1-based
-            start_time = list_S_svg[i]
-            duration = list_W_svg[i]
-            end_time = start_time + duration
+                machine_id = list_M_svg[i]  # calculate 返回的已经是 1-based
+                start_time = list_S_svg[i]
+                duration = list_W_svg[i]
+                end_time = start_time + duration
 
-            svg_ops.append({
-                'job_id': job_id_real,
-                'machine_id': machine_id,
-                'start': start_time,
-                'end': end_time
-            })
+                svg_ops.append({
+                    'job_id': job_id_real,
+                    'machine_id': machine_id,
+                    'start': start_time,
+                    'end': end_time
+                })
 
-        # 3. 调用绘图函数（保存原版）
-        svg_path_normal = f'./images/gantt/gantt_svg_{best_global_completion_time}.svg'
-        draw_gantt_svg_matplotlib(svg_ops, best_global_completion_time, svg_path_normal)
+            # 3. 调用绘图函数（保存原版）
+            svg_path_normal = f'./images/gantt/gantt_svg_{best_global_completion_time}.svg'
+            draw_gantt_svg_matplotlib(svg_ops, best_global_completion_time, svg_path_normal)
 
-        # 4. 调用绘图函数（保存带Label版）
-        svg_path_labeled = f'./images/gantt/gantt_svg_{best_global_completion_time}_labeled.svg'
-        draw_gantt_svg_with_labels(svg_ops, best_global_completion_time, svg_path_labeled)
-        # ===============================================
-        # 5. 保存带工序标签的png图
-        print("\n正在生成带 工件-工序 标签的 PNG 甘特图...")
-        draw_gantt_png_with_op_labels(
-            best_global_individual[0],
-            best_global_individual[1],
-            best_global_individual[2],
-            parm_fj,
-            parm_mk,
-            batch_sizes,
-            best_global_completion_time
-        )
-
+            # 4. 调用绘图函数（保存带Label版）
+            svg_path_labeled = f'./images/gantt/gantt_svg_{best_global_completion_time}_labeled.svg'
+            draw_gantt_svg_with_labels(svg_ops, best_global_completion_time, svg_path_labeled)
+            # ===============================================
+            # 5. 保存带工序标签的png图
+            print("\n正在生成带 工件-工序 标签的 PNG 甘特图...")
+            draw_gantt_png_with_op_labels(
+                best_global_individual[0],
+                best_global_individual[1],
+                best_global_individual[2],
+                parm_fj,
+                parm_mk,
+                batch_sizes,
+                best_global_completion_time
+            )
 
         # ======= 新增：保存甘特图关键信息到 pkl =======
         best_job, best_machine, best_machine_time, best_ct = best_global_individual
-        save_ga_gantt_info_pkl(
-            path=schedule_pkl_path,
-            best_job=best_job,
-            best_machine=best_machine,
-            best_machine_time=best_machine_time,
-            parm_fj=parm_fj,
-            parm_mk=parm_mk,
-            batch_sizes=batch_sizes,
-            best_completion_time=best_ct,
-        )
+        if schedule_pkl_path:
+            save_ga_gantt_info_pkl(
+                path=schedule_pkl_path,
+                best_job=best_job,
+                best_machine=best_machine,
+                best_machine_time=best_machine_time,
+                parm_fj=parm_fj,
+                parm_mk=parm_mk,
+                batch_sizes=batch_sizes,
+                best_completion_time=best_ct,
+            )
         # ==========================================
 
     return (

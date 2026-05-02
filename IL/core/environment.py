@@ -80,6 +80,8 @@ class FJSPEnv:
         self.machine_utilization = [0.0] * self.machine_num
         
         self.job_progress = [0] * self.job_num
+        # 每个工件仅维护“下一道待调度工序”的指针
+        self.job_op_pointer = self.job_progress
         self.job_remaining_ops = self.machines.copy()
         self.job_ready_time = [0.0] * self.job_num
         self.job_completion_times = [0.0] * self.job_num
@@ -93,6 +95,17 @@ class FJSPEnv:
         
         self._update_eligible_operations()
         return self.get_state()
+
+    def _get_machine_options_for_pointer(self, job_id: int, op_idx: int) -> List[Tuple[int, float]]:
+        """读取当前工件指针对应工序的可选机器列表。"""
+        highs = self.start[job_id][op_idx]
+        lows = highs - self.lenth[job_id][op_idx]
+        options = []
+        for k in range(lows, highs):
+            machine_id = int(self.Tmachine[job_id, k]) - 1
+            proc_time = self.Tmachinetime[job_id, k] * self.batch_sizes[job_id]
+            options.append((machine_id, proc_time))
+        return options
     
     def _update_eligible_operations(self):
         """Update the list of eligible operations.
@@ -108,16 +121,11 @@ class FJSPEnv:
         self.eligible_ops = []
         
         for job_id in range(self.job_num):
-            op_idx = self.job_progress[job_id]
+            op_idx = self.job_op_pointer[job_id]
             
             if op_idx < self.machines[job_id]:
                 if self.job_ready_time[job_id] <= self.current_time:
-                    highs = self.start[job_id][op_idx]
-                    lows = highs - self.lenth[job_id][op_idx]
-                    
-                    for k in range(lows, highs):
-                        machine_id = int(self.Tmachine[job_id, k]) - 1
-                        proc_time = self.Tmachinetime[job_id, k] * self.batch_sizes[job_id]
+                    for machine_id, proc_time in self._get_machine_options_for_pointer(job_id, op_idx):
                         self.eligible_ops.append((job_id, op_idx, machine_id, proc_time))
     
     def get_state(self) -> Dict:
@@ -170,7 +178,7 @@ class FJSPEnv:
         Returns:
             Tuple[Dict, float, bool, dict]: A tuple containing:
                 - state (Dict): The new state of the environment.
-                - reward (float): The reward for this action (negative processing time / 1000).
+                - reward (float): The reward for this action.
                 - done (bool): Whether all operations have been scheduled.
                 - info (dict): Additional information containing:
                     - makespan (float): Current makespan.
@@ -178,13 +186,24 @@ class FJSPEnv:
         """
         job_id, op_idx, machine_id = action
         
+        # ===== 合法动作检查（结构约束）=====
+        # 调用方必须从 get_valid_actions() 选择动作；若非法说明上层逻辑存在bug。
+        is_valid = False
         proc_time = 0
-        highs = self.start[job_id][op_idx]
-        lows = highs - self.lenth[job_id][op_idx]
-        for k in range(lows, highs):
-            if int(self.Tmachine[job_id, k]) - 1 == machine_id:
-                proc_time = self.Tmachinetime[job_id, k] * self.batch_sizes[job_id]
+        for e_job, e_op, e_machine, e_proc in self.eligible_ops:
+            if e_job == job_id and e_op == op_idx and e_machine == machine_id:
+                is_valid = True
+                proc_time = e_proc
                 break
+        
+        if not is_valid:
+            raise ValueError(
+                f"Invalid action {action}. "
+                f"Action must be selected from current eligible actions: {self.eligible_ops}"
+            )
+        
+        # 记录调度前的makespan，用于计算reward
+        prev_makespan = self.current_makespan
         
         job_ready = self.job_ready_time[job_id]
         machine_ready = self.machine_available_time[machine_id]
@@ -207,13 +226,36 @@ class FJSPEnv:
         
         self._update_eligible_operations()
         
-        if len(self.eligible_ops) == 0 and self.scheduled_count < self.total_operations:
-            next_ready = min([t for t in self.job_ready_time if t > self.current_time])
-            self.current_time = next_ready
-            self._update_eligible_operations()
+        # 循环推进时间直到有可选操作或所有操作完成
+        while len(self.eligible_ops) == 0 and self.scheduled_count < self.total_operations:
+            future_times = [t for t in self.job_ready_time if t > self.current_time]
+            if future_times:
+                self.current_time = min(future_times)
+                self._update_eligible_operations()
+            else:
+                # 没有未来的就绪时间，但还有未调度操作 - 死锁
+                break
         
-        reward = -proc_time / 1000.0
         done = self.scheduled_count >= self.total_operations
+        
+        # ===== 改进的Reward设计 =====
+        # 混合奖励：局部加工时间惩罚 + 全局makespan变化奖励
+        # 1. 局部惩罚：加工时间越长，惩罚越大
+        local_penalty = -proc_time / 1000.0
+        
+        # 2. 全局奖励：如果makespan没有增加，给予正奖励
+        # 这鼓励选择不会延长总完工时间的动作
+        makespan_delta = self.current_makespan - prev_makespan
+        global_reward = -makespan_delta / 1000.0
+        
+        # 3. 终端奖励：完成时给予与makespan相关的奖励
+        if done:
+            terminal_reward = -self.current_makespan / 10000.0
+        else:
+            terminal_reward = 0.0
+        
+        # 组合奖励（局部:全局:终端 = 0.3:0.5:0.2）
+        reward = 0.3 * local_penalty + 0.5 * global_reward + 0.2 * terminal_reward
         
         info = {
             'makespan': self.current_makespan,
@@ -222,16 +264,17 @@ class FJSPEnv:
         
         return self.get_state(), reward, done, info
     
-    def get_valid_actions(self) -> List[Tuple[int, int, int]]:
+    def get_valid_actions(self) -> List[Tuple[int, int, int, float]]:
         """Get the list of valid actions from current eligible operations.
         
         Returns:
-            List[Tuple[int, int, int]]: A list of valid actions, where each action is a tuple of:
+            List[Tuple[int, int, int, float]]: A list of valid actions, where each action is a tuple of:
                 - job_id (int): The ID of the job.
                 - op_idx (int): The operation index within the job.
                 - machine_id (int): The ID of the machine.
+                - proc_time (float): The processing time on the machine.
         """
-        return [(job_id, op_idx, machine_id) for job_id, op_idx, machine_id, _ in self.eligible_ops]
+        return [(job_id, op_idx, machine_id, proc_time) for job_id, op_idx, machine_id, proc_time in self.eligible_ops]
     
     def clone(self):
         """Create a deep copy of the environment.

@@ -1,0 +1,236 @@
+{
+  "run_id": "20260501_085332",
+  "mode": "copy",
+  "dry_run": false,
+  "task_count": 25,
+  "tasks": [
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\best_bc.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\best_bc.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\dagger_iter_1.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\dagger_iter_1.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\dagger_iter_2.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\dagger_iter_2.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\dagger_iter_3.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\dagger_iter_3.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_1.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_1.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_10.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_10.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_2.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_2.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_3.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_3.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_4.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_4.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_5.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_5.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_6.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_6.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_7.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_7.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_8.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_8.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_9.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_9.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\training_history.json",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\training_history.json"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\unified_final.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\unified_final.pt"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\results\\unified_evaluation.json",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\eval\\legacy_migration_20260501_085332\\unified_evaluation.json"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\results\\ablation\\20260501_083606",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\ablation\\legacy_migration_20260501_085332\\20260501_083606"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\results\\ablation\\20260501_083624",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\ablation\\legacy_migration_20260501_085332\\20260501_083624"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\results\\ablation\\20260501_084720",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\ablation\\legacy_migration_20260501_085332\\20260501_084720"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\results\\ablation\\20260501_084757",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\ablation\\legacy_migration_20260501_085332\\20260501_084757"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\visualizations\\eval",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\eval\\legacy_migration_20260501_085332\\visualizations_eval"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\visualizations\\data",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\data\\result\\legacy_migration_20260501_085332\\visualizations_data"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\data\\20260430_233258",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\data\\result\\20260430_233258"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\data\\20260430_234202",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\data\\result\\20260430_234202"
+    }
+  ],
+  "executed": [
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\best_bc.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\best_bc.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\dagger_iter_1.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\dagger_iter_1.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\dagger_iter_2.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\dagger_iter_2.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\dagger_iter_3.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\dagger_iter_3.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_1.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_1.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_10.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_10.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_2.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_2.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_3.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_3.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_4.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_4.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_5.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_5.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_6.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_6.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_7.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_7.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_8.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_8.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\ppo_iter_9.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\ppo_iter_9.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\training_history.json",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\training_history.json",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\models\\unified_final.pt",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\train\\legacy_migration_20260501_085332\\models\\unified_final.pt",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\results\\unified_evaluation.json",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\eval\\legacy_migration_20260501_085332\\unified_evaluation.json",
+      "action": "copied_file"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\results\\ablation\\20260501_083606",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\ablation\\legacy_migration_20260501_085332\\20260501_083606",
+      "action": "copied_dir"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\results\\ablation\\20260501_083624",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\ablation\\legacy_migration_20260501_085332\\20260501_083624",
+      "action": "copied_dir"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\results\\ablation\\20260501_084720",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\ablation\\legacy_migration_20260501_085332\\20260501_084720",
+      "action": "copied_dir"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\results\\ablation\\20260501_084757",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\ablation\\legacy_migration_20260501_085332\\20260501_084757",
+      "action": "copied_dir"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\visualizations\\eval",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\result\\eval\\legacy_migration_20260501_085332\\visualizations_eval",
+      "action": "copied_dir"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\visualizations\\data",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\data\\result\\legacy_migration_20260501_085332\\visualizations_data",
+      "action": "copied_dir"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\data\\20260430_233258",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\data\\result\\20260430_233258",
+      "action": "copied_dir"
+    },
+    {
+      "src": "D:\\yolo\\fjsp_jyh\\IL\\data\\20260430_234202",
+      "dst": "D:\\yolo\\fjsp_jyh\\IL\\data\\result\\20260430_234202",
+      "action": "copied_dir"
+    }
+  ],
+  "errors": []
+}

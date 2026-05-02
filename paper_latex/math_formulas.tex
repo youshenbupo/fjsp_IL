@@ -81,17 +81,47 @@ K_{ij} = \exp\left(-\frac{\|f_\theta(s_i) - f_\theta(s_j)\|_2^2}{2\sigma^2}\righ
 u_i = \mathbf{v}^T \tanh(\mathbf{W}_q \mathbf{q} + \mathbf{W}_k \mathbf{h}_i)
 \end{equation}
 
-% 16. 奖励函数
+% 16. 改进的奖励函数（混合奖励设计）
 \begin{equation}
-R = R_{\text{makespan}} + R_{\text{shift}} + R_{\text{bound}}
+r_t = 0.3 \cdot \left(-\frac{p_{i,j,k}}{1000}\right) + 0.5 \cdot \left(-\frac{\Delta C_{\max}}{1000}\right) + 0.2 \cdot \mathbb{I}[done] \cdot \left(-\frac{C_{\max}}{10000}\right)
 \end{equation}
 
-% 17. Makespan奖励
+% 17. 非法动作惩罚
 \begin{equation}
-R_{\text{makespan}} = -(C_{\max}^{\text{new}} - C_{\max}^{\text{old}})
+r_t^{\text{invalid}} = -100, \quad \text{if } a_t \notin \mathcal{E}_t
 \end{equation}
 
-% 18. 稳定性惩罚
+% 18. PPO Clipped Surrogate Objective
 \begin{equation}
-R_{\text{shift}} = -\alpha \sum_{i} \text{shift}_i
+\mathcal{L}^{CLIP}(\theta) = \mathbb{E}_t \left[ \min\left( r_t(\theta) \hat{A}_t, \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon) \hat{A}_t \right) \right]
+\end{equation}
+
+% 19. PPO总目标函数
+\begin{equation}
+\mathcal{L}_{PPO}(\theta) = \mathcal{L}^{CLIP}(\theta) - c_1 \mathcal{L}^{VF}(\theta) + c_2 \mathcal{L}^{ENT}(\theta)
+\end{equation}
+
+% 20. GAE(λ)时序差分残差
+\begin{equation}
+\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)
+\end{equation}
+
+% 21. GAE(λ)广义优势函数
+\begin{equation}
+\hat{A}_t = \sum_{l=0}^{\infty} (\gamma \lambda)^l \delta_{t+l}
+\end{equation}
+
+% 22. 增强工序节点特征（含瓶颈感知）
+\begin{equation}
+\mathbf{x}^{op}_u = \left[ \ldots, \frac{p^{\min}_u}{p^{\max}_u}, \mathbb{I}[critical], 0, 0, 0 \right]
+\end{equation}
+
+% 23. 增强机器节点特征（含排队等待时间）
+\begin{equation}
+\mathbf{x}^{ma}_k = \left[ \ldots, \frac{MAT_k}{\overline{MAT}}, \frac{util_k}{\overline{util}}, 0, \ldots, 0 \right]
+\end{equation}
+
+% 24. 数据质量过滤（保留前q%）
+\begin{equation}
+\mathcal{D}_{filtered} = \left\{ (s,a) \in \mathcal{D} \mid C_{\max}(s,a) \leq \text{Percentile}\left(\{C_{\max}\}, q\right) \right\}
 \end{equation}

@@ -1,0 +1,17 @@
+{
+  "bc": [],
+  "dagger": [],
+  "ppo": [
+    {
+      "iteration": 1,
+      "transitions": 19,
+      "policy_loss": -0.8843065367804633,
+      "value_loss": 8287.302083333334,
+      "entropy": 1.8392035166422527,
+      "entropy_coef": 0.003,
+      "env_reward_mean": -52.641584210526325,
+      "intrinsic_reward_mean": 0.004883765478796675,
+      "game_reward_mean": -0.0157161211078506
+    }
+  ]
+}

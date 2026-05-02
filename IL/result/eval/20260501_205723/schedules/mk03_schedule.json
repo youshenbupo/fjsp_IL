@@ -1,0 +1,1409 @@
+{
+  "instance": "mk03.fjs",
+  "makespan": 532.0,
+  "job_num": 15,
+  "machine_num": 8,
+  "total_operations": 150,
+  "schedule": [
+    {
+      "job_id": 7,
+      "op_idx": 0,
+      "machine_id": 6,
+      "proc_time": 15.0
+    },
+    {
+      "job_id": 13,
+      "op_idx": 0,
+      "machine_id": 6,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 10,
+      "op_idx": 0,
+      "machine_id": 3,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 14,
+      "op_idx": 0,
+      "machine_id": 0,
+      "proc_time": 12.0
+    },
+    {
+      "job_id": 1,
+      "op_idx": 0,
+      "machine_id": 6,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 12,
+      "op_idx": 0,
+      "machine_id": 0,
+      "proc_time": 12.0
+    },
+    {
+      "job_id": 5,
+      "op_idx": 0,
+      "machine_id": 3,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 6,
+      "op_idx": 0,
+      "machine_id": 0,
+      "proc_time": 12.0
+    },
+    {
+      "job_id": 11,
+      "op_idx": 0,
+      "machine_id": 3,
+      "proc_time": 11.0
+    },
+    {
+      "job_id": 0,
+      "op_idx": 0,
+      "machine_id": 6,
+      "proc_time": 15.0
+    },
+    {
+      "job_id": 3,
+      "op_idx": 0,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 2,
+      "op_idx": 0,
+      "machine_id": 2,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 4,
+      "op_idx": 0,
+      "machine_id": 6,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 9,
+      "op_idx": 0,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 8,
+      "op_idx": 0,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 2,
+      "op_idx": 1,
+      "machine_id": 2,
+      "proc_time": 19.0
+    },
+    {
+      "job_id": 14,
+      "op_idx": 1,
+      "machine_id": 5,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 10,
+      "op_idx": 1,
+      "machine_id": 6,
+      "proc_time": 15.0
+    },
+    {
+      "job_id": 7,
+      "op_idx": 1,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 14,
+      "op_idx": 2,
+      "machine_id": 6,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 13,
+      "op_idx": 1,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 1,
+      "op_idx": 1,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 2,
+      "op_idx": 2,
+      "machine_id": 2,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 12,
+      "op_idx": 1,
+      "machine_id": 4,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 5,
+      "op_idx": 1,
+      "machine_id": 6,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 12,
+      "op_idx": 2,
+      "machine_id": 2,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 6,
+      "op_idx": 1,
+      "machine_id": 3,
+      "proc_time": 11.0
+    },
+    {
+      "job_id": 0,
+      "op_idx": 1,
+      "machine_id": 2,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 11,
+      "op_idx": 1,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 2,
+      "op_idx": 3,
+      "machine_id": 5,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 3,
+      "op_idx": 1,
+      "machine_id": 2,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 2,
+      "op_idx": 4,
+      "machine_id": 3,
+      "proc_time": 11.0
+    },
+    {
+      "job_id": 13,
+      "op_idx": 2,
+      "machine_id": 3,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 4,
+      "op_idx": 1,
+      "machine_id": 6,
+      "proc_time": 15.0
+    },
+    {
+      "job_id": 9,
+      "op_idx": 1,
+      "machine_id": 6,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 6,
+      "op_idx": 2,
+      "machine_id": 3,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 12,
+      "op_idx": 3,
+      "machine_id": 2,
+      "proc_time": 19.0
+    },
+    {
+      "job_id": 11,
+      "op_idx": 2,
+      "machine_id": 6,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 10,
+      "op_idx": 2,
+      "machine_id": 6,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 8,
+      "op_idx": 1,
+      "machine_id": 0,
+      "proc_time": 12.0
+    },
+    {
+      "job_id": 2,
+      "op_idx": 5,
+      "machine_id": 6,
+      "proc_time": 15.0
+    },
+    {
+      "job_id": 0,
+      "op_idx": 2,
+      "machine_id": 6,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 14,
+      "op_idx": 3,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 3,
+      "op_idx": 2,
+      "machine_id": 0,
+      "proc_time": 9.0
+    },
+    {
+      "job_id": 7,
+      "op_idx": 2,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 13,
+      "op_idx": 3,
+      "machine_id": 2,
+      "proc_time": 19.0
+    },
+    {
+      "job_id": 5,
+      "op_idx": 2,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 12,
+      "op_idx": 4,
+      "machine_id": 6,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 6,
+      "op_idx": 3,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 1,
+      "op_idx": 2,
+      "machine_id": 3,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 4,
+      "op_idx": 2,
+      "machine_id": 4,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 14,
+      "op_idx": 4,
+      "machine_id": 2,
+      "proc_time": 16.0
+    },
+    {
+      "job_id": 4,
+      "op_idx": 3,
+      "machine_id": 6,
+      "proc_time": 15.0
+    },
+    {
+      "job_id": 7,
+      "op_idx": 3,
+      "machine_id": 6,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 5,
+      "op_idx": 3,
+      "machine_id": 6,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 8,
+      "op_idx": 2,
+      "machine_id": 6,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 13,
+      "op_idx": 4,
+      "machine_id": 5,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 9,
+      "op_idx": 2,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 13,
+      "op_idx": 5,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 11,
+      "op_idx": 3,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 10,
+      "op_idx": 3,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 3,
+      "op_idx": 3,
+      "machine_id": 5,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 1,
+      "op_idx": 3,
+      "machine_id": 0,
+      "proc_time": 12.0
+    },
+    {
+      "job_id": 9,
+      "op_idx": 3,
+      "machine_id": 5,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 14,
+      "op_idx": 5,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 3,
+      "op_idx": 4,
+      "machine_id": 5,
+      "proc_time": 15.0
+    },
+    {
+      "job_id": 13,
+      "op_idx": 6,
+      "machine_id": 6,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 2,
+      "op_idx": 6,
+      "machine_id": 5,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 0,
+      "op_idx": 3,
+      "machine_id": 6,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 6,
+      "op_idx": 4,
+      "machine_id": 5,
+      "proc_time": 15.0
+    },
+    {
+      "job_id": 10,
+      "op_idx": 4,
+      "machine_id": 5,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 12,
+      "op_idx": 5,
+      "machine_id": 5,
+      "proc_time": 11.0
+    },
+    {
+      "job_id": 9,
+      "op_idx": 4,
+      "machine_id": 5,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 11,
+      "op_idx": 4,
+      "machine_id": 5,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 4,
+      "op_idx": 4,
+      "machine_id": 5,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 1,
+      "op_idx": 4,
+      "machine_id": 5,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 3,
+      "op_idx": 5,
+      "machine_id": 6,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 7,
+      "op_idx": 4,
+      "machine_id": 0,
+      "proc_time": 12.0
+    },
+    {
+      "job_id": 5,
+      "op_idx": 4,
+      "machine_id": 5,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 14,
+      "op_idx": 6,
+      "machine_id": 5,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 8,
+      "op_idx": 3,
+      "machine_id": 5,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 2,
+      "op_idx": 7,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 2,
+      "op_idx": 8,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 7,
+      "op_idx": 5,
+      "machine_id": 5,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 13,
+      "op_idx": 7,
+      "machine_id": 4,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 0,
+      "op_idx": 4,
+      "machine_id": 5,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 6,
+      "op_idx": 5,
+      "machine_id": 4,
+      "proc_time": 7.0
+    },
+    {
+      "job_id": 13,
+      "op_idx": 8,
+      "machine_id": 5,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 3,
+      "op_idx": 6,
+      "machine_id": 4,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 10,
+      "op_idx": 5,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 6,
+      "op_idx": 6,
+      "machine_id": 4,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 3,
+      "op_idx": 7,
+      "machine_id": 5,
+      "proc_time": 11.0
+    },
+    {
+      "job_id": 6,
+      "op_idx": 7,
+      "machine_id": 5,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 2,
+      "op_idx": 9,
+      "machine_id": 3,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 12,
+      "op_idx": 6,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 9,
+      "op_idx": 5,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 10,
+      "op_idx": 6,
+      "machine_id": 2,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 12,
+      "op_idx": 7,
+      "machine_id": 2,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 10,
+      "op_idx": 7,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 9,
+      "op_idx": 6,
+      "machine_id": 5,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 10,
+      "op_idx": 8,
+      "machine_id": 2,
+      "proc_time": 14.0
+    },
+    {
+      "job_id": 11,
+      "op_idx": 5,
+      "machine_id": 5,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 12,
+      "op_idx": 8,
+      "machine_id": 5,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 10,
+      "op_idx": 9,
+      "machine_id": 5,
+      "proc_time": 18.0
+    },
+    {
+      "job_id": 4,
+      "op_idx": 5,
+      "machine_id": 2,
+      "proc_time": 19.0
+    },
+    {
+      "job_id": 1,
+      "op_idx": 5,
+      "machine_id": 5,
+      "proc_time": 15.0
+    },
+    {
+      "job_id": 4,
+      "op_idx": 6,
+      "machine_id": 4,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 4,
+      "op_idx": 7,
+      "machine_id": 5,
+      "proc_time": 3.0
+    },
+    {
+      "job_id": 5,
+      "op_idx": 5,
+      "machine_id": 4,
+      "proc_time": 10.0
+    },
+    {
+      "job_id": 5,
+      "op_idx": 6,
+      "machine_id": 5,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 14,
+      "op_idx": 7,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 8,
+      "op_idx": 4,
+      "machine_id": 5,
+      "proc_time": 15.0
+    },
+    {
+      "job_id": 14,
+      "op_idx": 8,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 14,
+      "op_idx": 9,
+      "machine_id": 4,
+      "proc_time": 7.0
+    },
+    {
+      "job_id": 7,
+      "op_idx": 6,
+      "machine_id": 3,
+      "proc_time": 11.0
+    },
+    {
+      "job_id": 0,
+      "op_idx": 5,
+      "machine_id": 4,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 0,
+      "op_idx": 6,
+      "machine_id": 4,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 0,
+      "op_idx": 7,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 7,
+      "op_idx": 7,
+      "machine_id": 3,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 13,
+      "op_idx": 9,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 7,
+      "op_idx": 8,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 0,
+      "op_idx": 8,
+      "machine_id": 4,
+      "proc_time": 10.0
+    },
+    {
+      "job_id": 7,
+      "op_idx": 9,
+      "machine_id": 4,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 3,
+      "op_idx": 8,
+      "machine_id": 0,
+      "proc_time": 17.0
+    },
+    {
+      "job_id": 0,
+      "op_idx": 9,
+      "machine_id": 5,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 6,
+      "op_idx": 8,
+      "machine_id": 3,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 9,
+      "op_idx": 7,
+      "machine_id": 5,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 11,
+      "op_idx": 6,
+      "machine_id": 4,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 6,
+      "op_idx": 9,
+      "machine_id": 5,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 11,
+      "op_idx": 7,
+      "machine_id": 4,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 12,
+      "op_idx": 9,
+      "machine_id": 3,
+      "proc_time": 11.0
+    },
+    {
+      "job_id": 3,
+      "op_idx": 9,
+      "machine_id": 4,
+      "proc_time": 6.0
+    },
+    {
+      "job_id": 11,
+      "op_idx": 8,
+      "machine_id": 4,
+      "proc_time": 19.0
+    },
+    {
+      "job_id": 11,
+      "op_idx": 9,
+      "machine_id": 3,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 1,
+      "op_idx": 6,
+      "machine_id": 4,
+      "proc_time": 19.0
+    },
+    {
+      "job_id": 4,
+      "op_idx": 8,
+      "machine_id": 4,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 5,
+      "op_idx": 7,
+      "machine_id": 4,
+      "proc_time": 19.0
+    },
+    {
+      "job_id": 1,
+      "op_idx": 7,
+      "machine_id": 4,
+      "proc_time": 7.0
+    },
+    {
+      "job_id": 4,
+      "op_idx": 9,
+      "machine_id": 4,
+      "proc_time": 10.0
+    },
+    {
+      "job_id": 8,
+      "op_idx": 5,
+      "machine_id": 3,
+      "proc_time": 11.0
+    },
+    {
+      "job_id": 9,
+      "op_idx": 8,
+      "machine_id": 5,
+      "proc_time": 11.0
+    },
+    {
+      "job_id": 8,
+      "op_idx": 6,
+      "machine_id": 4,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 5,
+      "op_idx": 8,
+      "machine_id": 4,
+      "proc_time": 6.0
+    },
+    {
+      "job_id": 9,
+      "op_idx": 9,
+      "machine_id": 4,
+      "proc_time": 10.0
+    },
+    {
+      "job_id": 1,
+      "op_idx": 8,
+      "machine_id": 3,
+      "proc_time": 11.0
+    },
+    {
+      "job_id": 1,
+      "op_idx": 9,
+      "machine_id": 5,
+      "proc_time": 2.0
+    },
+    {
+      "job_id": 8,
+      "op_idx": 7,
+      "machine_id": 3,
+      "proc_time": 13.0
+    },
+    {
+      "job_id": 5,
+      "op_idx": 9,
+      "machine_id": 4,
+      "proc_time": 5.0
+    },
+    {
+      "job_id": 8,
+      "op_idx": 8,
+      "machine_id": 3,
+      "proc_time": 11.0
+    },
+    {
+      "job_id": 8,
+      "op_idx": 9,
+      "machine_id": 4,
+      "proc_time": 19.0
+    }
+  ],
+  "job_sequence": [
+    7,
+    13,
+    10,
+    14,
+    1,
+    12,
+    5,
+    6,
+    11,
+    0,
+    3,
+    2,
+    4,
+    9,
+    8,
+    2,
+    14,
+    10,
+    7,
+    14,
+    13,
+    1,
+    2,
+    12,
+    5,
+    12,
+    6,
+    0,
+    11,
+    2,
+    3,
+    2,
+    13,
+    4,
+    9,
+    6,
+    12,
+    11,
+    10,
+    8,
+    2,
+    0,
+    14,
+    3,
+    7,
+    13,
+    5,
+    12,
+    6,
+    1,
+    4,
+    14,
+    4,
+    7,
+    5,
+    8,
+    13,
+    9,
+    13,
+    11,
+    10,
+    3,
+    1,
+    9,
+    14,
+    3,
+    13,
+    2,
+    0,
+    6,
+    10,
+    12,
+    9,
+    11,
+    4,
+    1,
+    3,
+    7,
+    5,
+    14,
+    8,
+    2,
+    2,
+    7,
+    13,
+    0,
+    6,
+    13,
+    3,
+    10,
+    6,
+    3,
+    6,
+    2,
+    12,
+    9,
+    10,
+    12,
+    10,
+    9,
+    10,
+    11,
+    12,
+    10,
+    4,
+    1,
+    4,
+    4,
+    5,
+    5,
+    14,
+    8,
+    14,
+    14,
+    7,
+    0,
+    0,
+    0,
+    7,
+    13,
+    7,
+    0,
+    7,
+    3,
+    0,
+    6,
+    9,
+    11,
+    6,
+    11,
+    12,
+    3,
+    11,
+    11,
+    1,
+    4,
+    5,
+    1,
+    4,
+    8,
+    9,
+    8,
+    5,
+    9,
+    1,
+    1,
+    8,
+    5,
+    8,
+    8
+  ],
+  "machine_selection": [
+    7,
+    7,
+    4,
+    1,
+    7,
+    1,
+    4,
+    1,
+    4,
+    7,
+    4,
+    3,
+    7,
+    1,
+    1,
+    3,
+    6,
+    7,
+    1,
+    7,
+    4,
+    1,
+    3,
+    5,
+    7,
+    3,
+    4,
+    3,
+    4,
+    6,
+    3,
+    4,
+    4,
+    7,
+    7,
+    4,
+    3,
+    7,
+    7,
+    1,
+    7,
+    7,
+    4,
+    1,
+    4,
+    3,
+    4,
+    7,
+    1,
+    4,
+    5,
+    3,
+    7,
+    7,
+    7,
+    7,
+    6,
+    4,
+    4,
+    1,
+    4,
+    6,
+    1,
+    6,
+    1,
+    6,
+    7,
+    6,
+    7,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    1,
+    6,
+    6,
+    6,
+    4,
+    1,
+    6,
+    5,
+    6,
+    5,
+    6,
+    5,
+    1,
+    5,
+    6,
+    6,
+    4,
+    4,
+    4,
+    3,
+    3,
+    4,
+    6,
+    3,
+    6,
+    6,
+    6,
+    3,
+    6,
+    5,
+    6,
+    5,
+    6,
+    4,
+    6,
+    4,
+    5,
+    4,
+    5,
+    5,
+    1,
+    4,
+    1,
+    4,
+    5,
+    5,
+    1,
+    6,
+    4,
+    6,
+    5,
+    6,
+    5,
+    4,
+    5,
+    5,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    6,
+    5,
+    5,
+    5,
+    4,
+    6,
+    4,
+    5,
+    4,
+    5
+  ],
+  "processing_times": [
+    15.0,
+    3.0,
+    13.0,
+    12.0,
+    3.0,
+    12.0,
+    13.0,
+    12.0,
+    11.0,
+    15.0,
+    5.0,
+    3.0,
+    13.0,
+    17.0,
+    17.0,
+    19.0,
+    3.0,
+    15.0,
+    17.0,
+    13.0,
+    5.0,
+    17.0,
+    18.0,
+    2.0,
+    13.0,
+    18.0,
+    11.0,
+    18.0,
+    5.0,
+    3.0,
+    3.0,
+    11.0,
+    13.0,
+    15.0,
+    13.0,
+    13.0,
+    19.0,
+    3.0,
+    3.0,
+    12.0,
+    15.0,
+    3.0,
+    5.0,
+    9.0,
+    5.0,
+    19.0,
+    5.0,
+    13.0,
+    17.0,
+    13.0,
+    2.0,
+    16.0,
+    15.0,
+    13.0,
+    3.0,
+    3.0,
+    3.0,
+    5.0,
+    5.0,
+    17.0,
+    5.0,
+    13.0,
+    12.0,
+    18.0,
+    17.0,
+    15.0,
+    13.0,
+    18.0,
+    2.0,
+    15.0,
+    3.0,
+    11.0,
+    13.0,
+    18.0,
+    18.0,
+    18.0,
+    2.0,
+    12.0,
+    18.0,
+    18.0,
+    2.0,
+    5.0,
+    17.0,
+    13.0,
+    2.0,
+    3.0,
+    7.0,
+    18.0,
+    2.0,
+    17.0,
+    2.0,
+    11.0,
+    18.0,
+    13.0,
+    5.0,
+    5.0,
+    3.0,
+    13.0,
+    5.0,
+    3.0,
+    14.0,
+    2.0,
+    3.0,
+    18.0,
+    19.0,
+    15.0,
+    2.0,
+    3.0,
+    10.0,
+    13.0,
+    5.0,
+    15.0,
+    5.0,
+    7.0,
+    11.0,
+    2.0,
+    2.0,
+    17.0,
+    13.0,
+    17.0,
+    5.0,
+    10.0,
+    5.0,
+    17.0,
+    2.0,
+    5.0,
+    2.0,
+    2.0,
+    2.0,
+    5.0,
+    11.0,
+    6.0,
+    19.0,
+    13.0,
+    19.0,
+    5.0,
+    19.0,
+    7.0,
+    10.0,
+    11.0,
+    11.0,
+    2.0,
+    6.0,
+    10.0,
+    11.0,
+    2.0,
+    13.0,
+    5.0,
+    11.0,
+    19.0
+  ],
+  "job_completion_times": [
+    460.0,
+    490.0,
+    230.0,
+    404.0,
+    487.0,
+    510.0,
+    464.0,
+    375.0,
+    532.0,
+    505.0,
+    412.0,
+    436.0,
+    405.0,
+    377.0,
+    338.0
+  ],
+  "machine_available_time": [
+    394.0,
+    0.0,
+    286.0,
+    513.0,
+    532.0,
+    490.0,
+    206.0,
+    0.0
+  ],
+  "job_ready_time": [
+    460.0,
+    490.0,
+    230.0,
+    404.0,
+    487.0,
+    510.0,
+    464.0,
+    375.0,
+    532.0,
+    505.0,
+    412.0,
+    436.0,
+    405.0,
+    377.0,
+    338.0
+  ]
+}

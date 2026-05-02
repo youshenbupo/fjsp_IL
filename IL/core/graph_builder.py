@@ -216,10 +216,10 @@ class FJSPGraphBuilder:
     
     def _build_op_features(self, op_node: OperationNode, 
                           env_state: dict, job_id: int, op_idx: int) -> List[float]:
-        """构建工序节点特征
+        """构建工序节点特征（增强版，包含瓶颈感知特征）
         
         根据工序节点信息和环境状态构建16维特征向量，包含基本信息、
-        加工时间统计、当前状态信息和全局进度信息。
+        加工时间统计、当前状态信息、全局进度信息和瓶颈感知特征。
         
         Args:
             op_node: 工序节点对象，包含工序的基本信息
@@ -240,7 +240,9 @@ class FJSPGraphBuilder:
                 - [8]: 归一化工件就绪时间
                 - [9]: 归一化全局调度进度
                 - [10]: 归一化当前时间
-                - [11-15]: 填充值0.0
+                - [11]: 加工时间灵活性 (min_proc / max_proc)
+                - [12]: 预估关键路径标志 (基于剩余加工时间)
+                - [13-15]: 填充值0.0
         """
         features = []
         
@@ -268,6 +270,31 @@ class FJSPGraphBuilder:
         features.append(env_state['scheduled_count'] / max(env_state['total_operations'], 1))
         features.append(env_state['current_time'] / 1000.0)
         
+        # 5. 瓶颈感知特征
+        # [11] 加工时间灵活性：最短/最长，值越小表示灵活性越低（越瓶颈）
+        if len(proc_times) > 0 and max(proc_times) > 0:
+            flexibility = min(proc_times) / max(proc_times)
+        else:
+            flexibility = 1.0
+        features.append(flexibility)
+        
+        # [12] 预估关键路径标志
+        # 简单启发式：如果该工件的剩余总加工时间在所有工件中排前30%，认为是关键路径
+        all_remaining_times = []
+        for j_id in range(env_state['job_num']):
+            rem_ops = env_state['job_remaining_ops'][j_id]
+            # 粗略估计剩余加工时间（使用平均加工时间）
+            est_time = rem_ops * 50.0  # 假设平均加工时间约50
+            all_remaining_times.append(est_time)
+        
+        if len(all_remaining_times) > 0:
+            threshold = np.percentile(all_remaining_times, 70)
+            current_job_est = env_state['job_remaining_ops'][job_id] * 50.0
+            is_critical = 1.0 if current_job_est >= threshold else 0.0
+        else:
+            is_critical = 0.0
+        features.append(is_critical)
+        
         # 填充到固定维度（16维）
         while len(features) < 16:
             features.append(0.0)
@@ -276,10 +303,10 @@ class FJSPGraphBuilder:
     
     def _build_machine_features(self, machine_id: int, 
                                 env_state: dict) -> List[float]:
-        """构建机器节点特征
+        """构建机器节点特征（增强版，包含排队等待时间特征）
         
         根据机器ID和环境状态构建16维特征向量，包含基本信息、
-        机器状态、利用率和相对负载信息。
+        机器状态、利用率、相对负载和排队等待时间信息。
         
         Args:
             machine_id: 机器ID，范围 [0, machine_num-1]
@@ -294,7 +321,9 @@ class FJSPGraphBuilder:
                 - [2]: 归一化机器工作量
                 - [3]: 机器利用率 (workload / max(avail_time, 1))
                 - [4]: 相对负载 (与平均负载的偏差)
-                - [5-15]: 填充值0.0
+                - [5]: 排队等待时间比率 (vs全局平均)
+                - [6]: 负载率比率 (vs全局平均)
+                - [7-15]: 填充值0.0
         """
         features = []
         
@@ -318,6 +347,30 @@ class FJSPGraphBuilder:
         # 4. 相对负载（与其他机器比较）
         avg_workload = np.mean(env_state['machine_workload'])
         features.append((workload - avg_workload) / max(avg_workload, 1))
+        
+        # 5. 瓶颈感知特征
+        # [5] 排队等待时间比率：当前机器的可用时间 vs 全局平均可用时间
+        # 可用时间越大，表示排队越长（越瓶颈）
+        all_avail_times = env_state['machine_available_time']
+        avg_avail = np.mean(all_avail_times)
+        if avg_avail > 0:
+            queue_ratio = avail_time / avg_avail
+        else:
+            queue_ratio = 1.0
+        features.append(queue_ratio)
+        
+        # [6] 负载率比率：当前机器利用率 vs 全局平均利用率
+        all_utilizations = []
+        for m_id in range(env_state['machine_num']):
+            w = env_state['machine_workload'][m_id]
+            a = env_state['machine_available_time'][m_id]
+            all_utilizations.append(w / max(a, 1))
+        avg_util = np.mean(all_utilizations) if len(all_utilizations) > 0 else 1.0
+        if avg_util > 0:
+            load_ratio = utilization / avg_util
+        else:
+            load_ratio = 1.0
+        features.append(load_ratio)
         
         # 填充到固定维度（16维）
         while len(features) < 16:
@@ -430,8 +483,9 @@ class HeterogeneousGNN(nn.Module):
         output_proj: 输出投影层，nn.Sequential
     """
     
-    def __init__(self, op_feature_dim: int = 16, machine_feature_dim: int = 16, 
-                 hidden_dim: int = 64, output_dim: int = 64, num_layers: int = 3):
+    def __init__(self, op_feature_dim: int = 16, machine_feature_dim: int = 16,
+                 hidden_dim: int = 64, output_dim: int = 64, num_layers: int = 3,
+                 residual_type: int = 0):
         """初始化异构图神经网络
         
         Args:
@@ -440,11 +494,13 @@ class HeterogeneousGNN(nn.Module):
             hidden_dim: 隐藏层维度，默认64
             output_dim: 输出维度，默认64
             num_layers: GNN层数，默认3
+            residual_type: 残差类型，0=普通残差，1=注意力残差
         """
         super().__init__()
         
         self.hidden_dim = hidden_dim
         self.num_layers = num_layers
+        self.residual_type = int(residual_type)
         
         # 输入投影层
         self.op_proj = nn.Linear(op_feature_dim, hidden_dim)
@@ -453,7 +509,7 @@ class HeterogeneousGNN(nn.Module):
         # GNN层
         self.convs = nn.ModuleList()
         for _ in range(num_layers):
-            self.convs.append(HeterogeneousGNNLayer(hidden_dim))
+            self.convs.append(HeterogeneousGNNLayer(hidden_dim, residual_type=self.residual_type))
         
         # 输出层
         self.output_proj = nn.Sequential(
@@ -560,14 +616,16 @@ class HeterogeneousGNNLayer(nn.Module):
         aggr: 消息聚合层，nn.Sequential
     """
     
-    def __init__(self, hidden_dim: int):
+    def __init__(self, hidden_dim: int, residual_type: int = 0):
         """初始化异构图神经网络层
         
         Args:
             hidden_dim: 隐藏层维度，决定特征维度大小
+            residual_type: 残差类型，0=普通残差，1=注意力残差
         """
         super().__init__()
         self.hidden_dim = hidden_dim
+        self.residual_type = int(residual_type)
         
         # 不同类型边的消息变换
         self.precedence_msg = nn.Linear(hidden_dim, hidden_dim)
@@ -582,6 +640,14 @@ class HeterogeneousGNNLayer(nn.Module):
             nn.Linear(hidden_dim * 4, hidden_dim),
             nn.ReLU(),
             nn.LayerNorm(hidden_dim)
+        )
+        # residual_type=1: 使用门控注意力融合 x 与 aggr(x)
+        # 输入包含 x、out、x*out、|x-out|，输出为逐维门控系数
+        self.attn_residual = nn.Sequential(
+            nn.Linear(hidden_dim * 4, hidden_dim),
+            nn.ReLU(),
+            nn.Linear(hidden_dim, hidden_dim),
+            nn.Sigmoid()
         )
     
     def forward(self, x: torch.Tensor, graph_data: Dict) -> torch.Tensor:
@@ -626,7 +692,14 @@ class HeterogeneousGNNLayer(nn.Module):
         # 聚合所有消息
         combined = torch.cat([self_msg, precedence_msg, compat_msg, conflict_msg], dim=-1)
         out = self.aggr(combined)
-        
+
+        if self.residual_type == 1:
+            gate_input = torch.cat([x, out, x * out, torch.abs(x - out)], dim=-1)
+            gate = self.attn_residual(gate_input)
+            out = gate * out + (1.0 - gate) * x
+        else:
+            out = x + out
+
         return out
     
     def _propagate(self, x: torch.Tensor, edge_index: torch.Tensor,
